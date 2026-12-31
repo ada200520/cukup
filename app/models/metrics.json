@@ -1,0 +1,7609 @@
+{
+ "pet_source": "PetFinder.my Adoption Prediction (real)",
+ "n_pets": 14993,
+ "care": [
+  {
+   "model": "Class shares only (baseline)",
+   "QWK": 0.0,
+   "RPS (lower better)": 0.6581,
+   "log loss": 1.4673,
+   "AUC wait>100 days": 0.5
+  },
+  {
+   "model": "Logistic regression",
+   "QWK": 0.2936,
+   "RPS (lower better)": 0.6051,
+   "log loss": 1.3808,
+   "AUC wait>100 days": 0.7193
+  },
+  {
+   "model": "Gradient boosting (used)",
+   "QWK": 0.3695,
+   "RPS (lower better)": 0.5809,
+   "log loss": 1.3504,
+   "AUC wait>100 days": 0.7615
+  },
+  {
+   "model": "Gradient boosting, random split (leaky)",
+   "QWK": 0.4022,
+   "RPS (lower better)": 0.5643,
+   "log loss": 1.3143,
+   "AUC wait>100 days": 0.7921
+  }
+ ],
+ "care_ece_long_wait": 0.0085,
+ "care_segments": [
+  {
+   "kind": "cat",
+   "age": "0-3 months",
+   "n": 3656,
+   "rps": 0.581,
+   "base": 0.673,
+   "pred_long": 0.178,
+   "actual_long": 0.16,
+   "skill vs baseline": 0.136
+  },
+  {
+   "kind": "cat",
+   "age": "4-12 months",
+   "n": 2346,
+   "rps": 0.627,
+   "base": 0.68,
+   "pred_long": 0.346,
+   "actual_long": 0.354,
+   "skill vs baseline": 0.077
+  },
+  {
+   "kind": "cat",
+   "age": "over 1 year",
+   "n": 859,
+   "rps": 0.631,
+   "base": 0.701,
+   "pred_long": 0.417,
+   "actual_long": 0.428,
+   "skill vs baseline": 0.1
+  },
+  {
+   "kind": "dog",
+   "age": "0-3 months",
+   "n": 4296,
+   "rps": 0.565,
+   "base": 0.61,
+   "pred_long": 0.204,
+   "actual_long": 0.206,
+   "skill vs baseline": 0.074
+  },
+  {
+   "kind": "dog",
+   "age": "4-12 months",
+   "n": 1913,
+   "rps": 0.544,
+   "base": 0.66,
+   "pred_long": 0.399,
+   "actual_long": 0.413,
+   "skill vs baseline": 0.176
+  },
+  {
+   "kind": "dog",
+   "age": "over 1 year",
+   "n": 1923,
+   "rps": 0.573,
+   "base": 0.69,
+   "pred_long": 0.366,
+   "actual_long": 0.384,
+   "skill vs baseline": 0.169
+  }
+ ],
+ "bills": {
+  "n": 6000,
+  "median_total": 425.0,
+  "closed_by_crowd_alone": 0.44
+ },
+ "crowd": [
+  {
+   "model": "Base rate (baseline)",
+   "Brier": 0.2492,
+   "log loss": 0.6916,
+   "AUC": 0.5,
+   "Brier on day 0": 0.2555,
+   "ECE": 0.0103
+  },
+  {
+   "model": "Current pace only (baseline)",
+   "Brier": 0.1803,
+   "log loss": 0.5373,
+   "AUC": 0.8004,
+   "Brier on day 0": 0.248,
+   "ECE": 0.0177
+  },
+  {
+   "model": "Logistic, all features",
+   "Brier": 0.1241,
+   "log loss": 0.3913,
+   "AUC": 0.9055,
+   "Brier on day 0": 0.1497,
+   "ECE": 0.0139
+  },
+  {
+   "model": "Gradient boosting (used)",
+   "Brier": 0.1188,
+   "log loss": 0.3703,
+   "AUC": 0.9139,
+   "Brier on day 0": 0.1429,
+   "ECE": 0.0063
+  }
+ ],
+ "crowd_split": {
+  "train": 3440,
+  "tune": 980,
+  "test": 1195
+ },
+ "crowd_most": {
+  "RM": 1254.0249999999992,
+  "share_of_bills_above": 0.0513,
+  "test_asks_above": 334,
+  "of": 24856,
+  "arrived": 0.024,
+  "model_said": 0.0426,
+  "brier_above_no_limit": 0.0211,
+  "brier_above_with_limit": 0.024,
+  "examples": [
+   {
+    "bill, RM": "400",
+    "expected from strangers, no limit": 284,
+    "with the limit": 284,
+    "chance to fill it, no limit": 0.466,
+    "chance with the limit": 0.466
+   },
+   {
+    "bill, RM": "900",
+    "expected from strangers, no limit": 405,
+    "with the limit": 405,
+    "chance to fill it, no limit": 0.081,
+    "chance with the limit": 0.081
+   },
+   {
+    "bill, RM": "3,000",
+    "expected from strangers, no limit": 440,
+    "with the limit": 368,
+    "chance to fill it, no limit": 0.032,
+    "chance with the limit": 0.0
+   },
+   {
+    "bill, RM": "19,000",
+    "expected from strangers, no limit": 1536,
+    "with the limit": 368,
+    "chance to fill it, no limit": 0.032,
+    "chance with the limit": 0.0
+   },
+   {
+    "bill, RM": "1,000,000,000",
+    "expected from strangers, no limit": 80833460,
+    "with the limit": 368,
+    "chance to fill it, no limit": 0.032,
+    "chance with the limit": 0.0
+   }
+  ]
+ },
+ "crowd_ci": {
+  "vs_pace": [
+   -0.0673,
+   -0.0558
+  ],
+  "vs_logistic": [
+   -0.0073,
+   -0.003
+  ]
+ },
+ "pool_params": {
+  "z": 3.0,
+  "lambda": 1.0,
+  "cap": true,
+  "limit_pools_broken_%": 2.0,
+  "tied_at_pilot_size": [
+   [
+    0.3,
+    3.0
+   ],
+   [
+    1.0,
+    3.0
+   ]
+  ],
+  "chosen_setting_at_each_size": {
+   "pilot": {
+    "pools broken %": 0.67,
+    "points behind the fastest safe setting": 0.1
+   },
+   "200": {
+    "pools broken %": 0.0,
+    "points behind the fastest safe setting": 0.7
+   },
+   "400": {
+    "pools broken %": 0.0,
+    "points behind the fastest safe setting": 0.5
+   },
+   "large": {
+    "pools broken %": 0.0,
+    "points behind the fastest safe setting": 1.1
+   }
+  },
+  "one_setting_safe_at_every_size": true,
+  "one_setting_good_at_both_sizes": false,
+  "z_average_rule": 2.5,
+  "avg_short": 0.384,
+  "best_at_each_size": {
+   "pilot": {
+    "lambda": 0.3,
+    "z": 3.0
+   },
+   "200": {
+    "lambda": 1.0,
+    "z": 3.0
+   },
+   "400": {
+    "lambda": 2.0,
+    "z": 4.0
+   },
+   "large": {
+    "lambda": 1.0,
+    "z": 6.0
+   }
+  },
+  "last_day_step_helps": {
+   "full, pilot": true,
+   "full, 200": false,
+   "full, 400": false,
+   "full, large": false,
+   "average, pilot": true,
+   "average, 200": true,
+   "average, 400": true,
+   "average, large": false
+  }
+ },
+ "tune": [
+  {
+   "size": "large",
+   "rule": "full",
+   "step": true,
+   "lam": 0.0,
+   "z": 0.0,
+   "yes in 2 days": 0.2421,
+   "saved per 100": 16.3042,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "large",
+   "rule": "full",
+   "step": false,
+   "lam": 0.0,
+   "z": 0.0,
+   "yes in 2 days": 0.2929,
+   "saved per 100": 17.3583,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "large",
+   "rule": "average",
+   "step": true,
+   "lam": 0.0,
+   "z": 2.0,
+   "yes in 2 days": 0.3104,
+   "saved per 100": 14.1042,
+   "broken %": 1.4731,
+   "pools broken %": 100.0
+  },
+  {
+   "size": "large",
+   "rule": "average",
+   "step": true,
+   "lam": 0.0,
+   "z": 2.5,
+   "yes in 2 days": 0.3064,
+   "saved per 100": 14.7375,
+   "broken %": 0.4363,
+   "pools broken %": 90.0
+  },
+  {
+   "size": "large",
+   "rule": "average",
+   "step": true,
+   "lam": 0.0,
+   "z": 3.0,
+   "yes in 2 days": 0.3036,
+   "saved per 100": 15.2708,
+   "broken %": 0.1184,
+   "pools broken %": 45.0
+  },
+  {
+   "size": "large",
+   "rule": "average",
+   "step": true,
+   "lam": 0.0,
+   "z": 4.0,
+   "yes in 2 days": 0.3042,
+   "saved per 100": 16.0917,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "large",
+   "rule": "average",
+   "step": true,
+   "lam": 0.0,
+   "z": 6.0,
+   "yes in 2 days": 0.2894,
+   "saved per 100": 16.6167,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "large",
+   "rule": "average",
+   "step": false,
+   "lam": 0.0,
+   "z": 2.0,
+   "yes in 2 days": 0.3092,
+   "saved per 100": 13.9833,
+   "broken %": 1.4162,
+   "pools broken %": 100.0
+  },
+  {
+   "size": "large",
+   "rule": "average",
+   "step": false,
+   "lam": 0.0,
+   "z": 2.5,
+   "yes in 2 days": 0.3072,
+   "saved per 100": 14.6792,
+   "broken %": 0.3805,
+   "pools broken %": 95.0
+  },
+  {
+   "size": "large",
+   "rule": "average",
+   "step": false,
+   "lam": 0.0,
+   "z": 3.0,
+   "yes in 2 days": 0.3063,
+   "saved per 100": 15.175,
+   "broken %": 0.1328,
+   "pools broken %": 50.0
+  },
+  {
+   "size": "large",
+   "rule": "average",
+   "step": false,
+   "lam": 0.0,
+   "z": 4.0,
+   "yes in 2 days": 0.3086,
+   "saved per 100": 16.0,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "large",
+   "rule": "average",
+   "step": false,
+   "lam": 0.0,
+   "z": 6.0,
+   "yes in 2 days": 0.3066,
+   "saved per 100": 16.9583,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "large",
+   "rule": "cukup",
+   "step": true,
+   "lam": 0.3,
+   "z": 2.0,
+   "yes in 2 days": 0.3408,
+   "saved per 100": 14.4875,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "large",
+   "rule": "cukup",
+   "step": true,
+   "lam": 0.3,
+   "z": 2.5,
+   "yes in 2 days": 0.3429,
+   "saved per 100": 14.7458,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "large",
+   "rule": "cukup",
+   "step": true,
+   "lam": 0.3,
+   "z": 3.0,
+   "yes in 2 days": 0.3548,
+   "saved per 100": 15.0625,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "large",
+   "rule": "cukup",
+   "step": true,
+   "lam": 0.3,
+   "z": 3.5,
+   "yes in 2 days": 0.3558,
+   "saved per 100": 15.4042,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "large",
+   "rule": "cukup",
+   "step": true,
+   "lam": 0.3,
+   "z": 4.0,
+   "yes in 2 days": 0.3632,
+   "saved per 100": 15.7042,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "large",
+   "rule": "cukup",
+   "step": true,
+   "lam": 0.3,
+   "z": 5.0,
+   "yes in 2 days": 0.3662,
+   "saved per 100": 16.1667,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "large",
+   "rule": "cukup",
+   "step": true,
+   "lam": 0.3,
+   "z": 6.0,
+   "yes in 2 days": 0.3588,
+   "saved per 100": 16.3708,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "large",
+   "rule": "cukup",
+   "step": true,
+   "lam": 1.0,
+   "z": 2.0,
+   "yes in 2 days": 0.3627,
+   "saved per 100": 14.3292,
+   "broken %": 0.0086,
+   "pools broken %": 5.0
+  },
+  {
+   "size": "large",
+   "rule": "cukup",
+   "step": true,
+   "lam": 1.0,
+   "z": 2.5,
+   "yes in 2 days": 0.3693,
+   "saved per 100": 14.775,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "large",
+   "rule": "cukup",
+   "step": true,
+   "lam": 1.0,
+   "z": 3.0,
+   "yes in 2 days": 0.3793,
+   "saved per 100": 15.0875,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "large",
+   "rule": "cukup",
+   "step": true,
+   "lam": 1.0,
+   "z": 3.5,
+   "yes in 2 days": 0.3782,
+   "saved per 100": 15.2583,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "large",
+   "rule": "cukup",
+   "step": true,
+   "lam": 1.0,
+   "z": 4.0,
+   "yes in 2 days": 0.3825,
+   "saved per 100": 15.5625,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "large",
+   "rule": "cukup",
+   "step": true,
+   "lam": 1.0,
+   "z": 5.0,
+   "yes in 2 days": 0.3877,
+   "saved per 100": 15.9667,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "large",
+   "rule": "cukup",
+   "step": true,
+   "lam": 1.0,
+   "z": 6.0,
+   "yes in 2 days": 0.3811,
+   "saved per 100": 16.1833,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "large",
+   "rule": "cukup",
+   "step": true,
+   "lam": 2.0,
+   "z": 2.0,
+   "yes in 2 days": 0.3656,
+   "saved per 100": 14.2875,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "large",
+   "rule": "cukup",
+   "step": true,
+   "lam": 2.0,
+   "z": 2.5,
+   "yes in 2 days": 0.3727,
+   "saved per 100": 14.6583,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "large",
+   "rule": "cukup",
+   "step": true,
+   "lam": 2.0,
+   "z": 3.0,
+   "yes in 2 days": 0.378,
+   "saved per 100": 14.9208,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "large",
+   "rule": "cukup",
+   "step": true,
+   "lam": 2.0,
+   "z": 3.5,
+   "yes in 2 days": 0.3815,
+   "saved per 100": 15.1958,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "large",
+   "rule": "cukup",
+   "step": true,
+   "lam": 2.0,
+   "z": 4.0,
+   "yes in 2 days": 0.3862,
+   "saved per 100": 15.4917,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "large",
+   "rule": "cukup",
+   "step": true,
+   "lam": 2.0,
+   "z": 5.0,
+   "yes in 2 days": 0.3904,
+   "saved per 100": 15.95,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "large",
+   "rule": "cukup",
+   "step": true,
+   "lam": 2.0,
+   "z": 6.0,
+   "yes in 2 days": 0.3893,
+   "saved per 100": 16.0792,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "large",
+   "rule": "no ceiling",
+   "step": true,
+   "lam": 1.0,
+   "z": 3.0,
+   "yes in 2 days": 0.3792,
+   "saved per 100": 15.0125,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "large",
+   "rule": "no ceiling",
+   "step": true,
+   "lam": 1.0,
+   "z": 10.0,
+   "yes in 2 days": 0.3941,
+   "saved per 100": 17.1042,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "400",
+   "rule": "full",
+   "step": true,
+   "lam": 0.0,
+   "z": 0.0,
+   "yes in 2 days": 0.256,
+   "saved per 100": 16.8417,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "400",
+   "rule": "full",
+   "step": false,
+   "lam": 0.0,
+   "z": 0.0,
+   "yes in 2 days": 0.2836,
+   "saved per 100": 17.0583,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "400",
+   "rule": "average",
+   "step": true,
+   "lam": 0.0,
+   "z": 2.0,
+   "yes in 2 days": 0.3057,
+   "saved per 100": 15.4792,
+   "broken %": 0.5587,
+   "pools broken %": 58.3333
+  },
+  {
+   "size": "400",
+   "rule": "average",
+   "step": true,
+   "lam": 0.0,
+   "z": 2.5,
+   "yes in 2 days": 0.3073,
+   "saved per 100": 16.1125,
+   "broken %": 0.1053,
+   "pools broken %": 16.6667
+  },
+  {
+   "size": "400",
+   "rule": "average",
+   "step": true,
+   "lam": 0.0,
+   "z": 3.0,
+   "yes in 2 days": 0.3035,
+   "saved per 100": 16.5417,
+   "broken %": 0.0161,
+   "pools broken %": 3.3333
+  },
+  {
+   "size": "400",
+   "rule": "average",
+   "step": true,
+   "lam": 0.0,
+   "z": 4.0,
+   "yes in 2 days": 0.2882,
+   "saved per 100": 17.0125,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "400",
+   "rule": "average",
+   "step": true,
+   "lam": 0.0,
+   "z": 6.0,
+   "yes in 2 days": 0.2563,
+   "saved per 100": 16.8417,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "400",
+   "rule": "average",
+   "step": false,
+   "lam": 0.0,
+   "z": 2.0,
+   "yes in 2 days": 0.3052,
+   "saved per 100": 15.2833,
+   "broken %": 0.5577,
+   "pools broken %": 58.3333
+  },
+  {
+   "size": "400",
+   "rule": "average",
+   "step": false,
+   "lam": 0.0,
+   "z": 2.5,
+   "yes in 2 days": 0.3068,
+   "saved per 100": 15.9,
+   "broken %": 0.1052,
+   "pools broken %": 18.3333
+  },
+  {
+   "size": "400",
+   "rule": "average",
+   "step": false,
+   "lam": 0.0,
+   "z": 3.0,
+   "yes in 2 days": 0.3049,
+   "saved per 100": 16.3292,
+   "broken %": 0.0159,
+   "pools broken %": 3.3333
+  },
+  {
+   "size": "400",
+   "rule": "average",
+   "step": false,
+   "lam": 0.0,
+   "z": 4.0,
+   "yes in 2 days": 0.2975,
+   "saved per 100": 16.8292,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "400",
+   "rule": "average",
+   "step": false,
+   "lam": 0.0,
+   "z": 6.0,
+   "yes in 2 days": 0.2839,
+   "saved per 100": 17.0542,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "400",
+   "rule": "cukup",
+   "step": true,
+   "lam": 0.3,
+   "z": 2.0,
+   "yes in 2 days": 0.3695,
+   "saved per 100": 15.2708,
+   "broken %": 0.0168,
+   "pools broken %": 3.3333
+  },
+  {
+   "size": "400",
+   "rule": "cukup",
+   "step": true,
+   "lam": 0.3,
+   "z": 2.5,
+   "yes in 2 days": 0.375,
+   "saved per 100": 15.6792,
+   "broken %": 0.0082,
+   "pools broken %": 1.6667
+  },
+  {
+   "size": "400",
+   "rule": "cukup",
+   "step": true,
+   "lam": 0.3,
+   "z": 3.0,
+   "yes in 2 days": 0.3694,
+   "saved per 100": 16.0,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "400",
+   "rule": "cukup",
+   "step": true,
+   "lam": 0.3,
+   "z": 3.5,
+   "yes in 2 days": 0.3677,
+   "saved per 100": 16.25,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "400",
+   "rule": "cukup",
+   "step": true,
+   "lam": 0.3,
+   "z": 4.0,
+   "yes in 2 days": 0.3633,
+   "saved per 100": 16.4833,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "400",
+   "rule": "cukup",
+   "step": true,
+   "lam": 0.3,
+   "z": 5.0,
+   "yes in 2 days": 0.3334,
+   "saved per 100": 16.7833,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "400",
+   "rule": "cukup",
+   "step": true,
+   "lam": 0.3,
+   "z": 6.0,
+   "yes in 2 days": 0.2981,
+   "saved per 100": 16.7833,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "400",
+   "rule": "cukup",
+   "step": true,
+   "lam": 1.0,
+   "z": 2.0,
+   "yes in 2 days": 0.3778,
+   "saved per 100": 15.1875,
+   "broken %": 0.0084,
+   "pools broken %": 1.6667
+  },
+  {
+   "size": "400",
+   "rule": "cukup",
+   "step": true,
+   "lam": 1.0,
+   "z": 2.5,
+   "yes in 2 days": 0.3832,
+   "saved per 100": 15.5875,
+   "broken %": 0.0081,
+   "pools broken %": 1.6667
+  },
+  {
+   "size": "400",
+   "rule": "cukup",
+   "step": true,
+   "lam": 1.0,
+   "z": 3.0,
+   "yes in 2 days": 0.3831,
+   "saved per 100": 15.8125,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "400",
+   "rule": "cukup",
+   "step": true,
+   "lam": 1.0,
+   "z": 3.5,
+   "yes in 2 days": 0.3783,
+   "saved per 100": 16.0833,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "400",
+   "rule": "cukup",
+   "step": true,
+   "lam": 1.0,
+   "z": 4.0,
+   "yes in 2 days": 0.3776,
+   "saved per 100": 16.3708,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "400",
+   "rule": "cukup",
+   "step": true,
+   "lam": 1.0,
+   "z": 5.0,
+   "yes in 2 days": 0.348,
+   "saved per 100": 16.625,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "400",
+   "rule": "cukup",
+   "step": true,
+   "lam": 1.0,
+   "z": 6.0,
+   "yes in 2 days": 0.3155,
+   "saved per 100": 16.8083,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "400",
+   "rule": "cukup",
+   "step": true,
+   "lam": 2.0,
+   "z": 2.0,
+   "yes in 2 days": 0.3805,
+   "saved per 100": 15.0792,
+   "broken %": 0.0084,
+   "pools broken %": 1.6667
+  },
+  {
+   "size": "400",
+   "rule": "cukup",
+   "step": true,
+   "lam": 2.0,
+   "z": 2.5,
+   "yes in 2 days": 0.3855,
+   "saved per 100": 15.5292,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "400",
+   "rule": "cukup",
+   "step": true,
+   "lam": 2.0,
+   "z": 3.0,
+   "yes in 2 days": 0.3885,
+   "saved per 100": 15.8292,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "400",
+   "rule": "cukup",
+   "step": true,
+   "lam": 2.0,
+   "z": 3.5,
+   "yes in 2 days": 0.3858,
+   "saved per 100": 16.0917,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "400",
+   "rule": "cukup",
+   "step": true,
+   "lam": 2.0,
+   "z": 4.0,
+   "yes in 2 days": 0.3788,
+   "saved per 100": 16.3208,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "400",
+   "rule": "cukup",
+   "step": true,
+   "lam": 2.0,
+   "z": 5.0,
+   "yes in 2 days": 0.3521,
+   "saved per 100": 16.5917,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "400",
+   "rule": "cukup",
+   "step": true,
+   "lam": 2.0,
+   "z": 6.0,
+   "yes in 2 days": 0.3181,
+   "saved per 100": 16.6958,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "400",
+   "rule": "no ceiling",
+   "step": true,
+   "lam": 1.0,
+   "z": 3.0,
+   "yes in 2 days": 0.3858,
+   "saved per 100": 15.6,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "400",
+   "rule": "no ceiling",
+   "step": true,
+   "lam": 1.0,
+   "z": 10.0,
+   "yes in 2 days": 0.3592,
+   "saved per 100": 16.6917,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "200",
+   "rule": "full",
+   "step": true,
+   "lam": 0.0,
+   "z": 0.0,
+   "yes in 2 days": 0.2537,
+   "saved per 100": 17.16,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "200",
+   "rule": "full",
+   "step": false,
+   "lam": 0.0,
+   "z": 0.0,
+   "yes in 2 days": 0.2674,
+   "saved per 100": 16.82,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "200",
+   "rule": "average",
+   "step": true,
+   "lam": 0.0,
+   "z": 2.0,
+   "yes in 2 days": 0.2886,
+   "saved per 100": 16.075,
+   "broken %": 0.4869,
+   "pools broken %": 40.0
+  },
+  {
+   "size": "200",
+   "rule": "average",
+   "step": true,
+   "lam": 0.0,
+   "z": 2.5,
+   "yes in 2 days": 0.2837,
+   "saved per 100": 16.685,
+   "broken %": 0.0195,
+   "pools broken %": 2.0
+  },
+  {
+   "size": "200",
+   "rule": "average",
+   "step": true,
+   "lam": 0.0,
+   "z": 3.0,
+   "yes in 2 days": 0.2769,
+   "saved per 100": 17.025,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "200",
+   "rule": "average",
+   "step": true,
+   "lam": 0.0,
+   "z": 4.0,
+   "yes in 2 days": 0.2576,
+   "saved per 100": 17.155,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "200",
+   "rule": "average",
+   "step": true,
+   "lam": 0.0,
+   "z": 6.0,
+   "yes in 2 days": 0.2537,
+   "saved per 100": 17.16,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "200",
+   "rule": "average",
+   "step": false,
+   "lam": 0.0,
+   "z": 2.0,
+   "yes in 2 days": 0.2891,
+   "saved per 100": 15.75,
+   "broken %": 0.5255,
+   "pools broken %": 41.0
+  },
+  {
+   "size": "200",
+   "rule": "average",
+   "step": false,
+   "lam": 0.0,
+   "z": 2.5,
+   "yes in 2 days": 0.2854,
+   "saved per 100": 16.375,
+   "broken %": 0.0193,
+   "pools broken %": 2.0
+  },
+  {
+   "size": "200",
+   "rule": "average",
+   "step": false,
+   "lam": 0.0,
+   "z": 3.0,
+   "yes in 2 days": 0.2827,
+   "saved per 100": 16.69,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "200",
+   "rule": "average",
+   "step": false,
+   "lam": 0.0,
+   "z": 4.0,
+   "yes in 2 days": 0.2695,
+   "saved per 100": 16.8,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "200",
+   "rule": "average",
+   "step": false,
+   "lam": 0.0,
+   "z": 6.0,
+   "yes in 2 days": 0.2674,
+   "saved per 100": 16.82,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "200",
+   "rule": "cukup",
+   "step": true,
+   "lam": 0.3,
+   "z": 2.0,
+   "yes in 2 days": 0.3608,
+   "saved per 100": 15.635,
+   "broken %": 0.0502,
+   "pools broken %": 4.0
+  },
+  {
+   "size": "200",
+   "rule": "cukup",
+   "step": true,
+   "lam": 0.3,
+   "z": 2.5,
+   "yes in 2 days": 0.3562,
+   "saved per 100": 16.275,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "200",
+   "rule": "cukup",
+   "step": true,
+   "lam": 0.3,
+   "z": 3.0,
+   "yes in 2 days": 0.3516,
+   "saved per 100": 16.57,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "200",
+   "rule": "cukup",
+   "step": true,
+   "lam": 0.3,
+   "z": 3.5,
+   "yes in 2 days": 0.3345,
+   "saved per 100": 16.785,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "200",
+   "rule": "cukup",
+   "step": true,
+   "lam": 0.3,
+   "z": 4.0,
+   "yes in 2 days": 0.3206,
+   "saved per 100": 16.92,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "200",
+   "rule": "cukup",
+   "step": true,
+   "lam": 0.3,
+   "z": 5.0,
+   "yes in 2 days": 0.2934,
+   "saved per 100": 17.01,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "200",
+   "rule": "cukup",
+   "step": true,
+   "lam": 0.3,
+   "z": 6.0,
+   "yes in 2 days": 0.276,
+   "saved per 100": 17.01,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "200",
+   "rule": "cukup",
+   "step": true,
+   "lam": 1.0,
+   "z": 2.0,
+   "yes in 2 days": 0.3694,
+   "saved per 100": 15.565,
+   "broken %": 0.0798,
+   "pools broken %": 7.0
+  },
+  {
+   "size": "200",
+   "rule": "cukup",
+   "step": true,
+   "lam": 1.0,
+   "z": 2.5,
+   "yes in 2 days": 0.3631,
+   "saved per 100": 16.095,
+   "broken %": 0.0098,
+   "pools broken %": 1.0
+  },
+  {
+   "size": "200",
+   "rule": "cukup",
+   "step": true,
+   "lam": 1.0,
+   "z": 3.0,
+   "yes in 2 days": 0.3578,
+   "saved per 100": 16.53,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "200",
+   "rule": "cukup",
+   "step": true,
+   "lam": 1.0,
+   "z": 3.5,
+   "yes in 2 days": 0.3411,
+   "saved per 100": 16.795,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "200",
+   "rule": "cukup",
+   "step": true,
+   "lam": 1.0,
+   "z": 4.0,
+   "yes in 2 days": 0.3285,
+   "saved per 100": 16.88,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "200",
+   "rule": "cukup",
+   "step": true,
+   "lam": 1.0,
+   "z": 5.0,
+   "yes in 2 days": 0.3,
+   "saved per 100": 17.0,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "200",
+   "rule": "cukup",
+   "step": true,
+   "lam": 1.0,
+   "z": 6.0,
+   "yes in 2 days": 0.2831,
+   "saved per 100": 17.055,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "200",
+   "rule": "cukup",
+   "step": true,
+   "lam": 2.0,
+   "z": 2.0,
+   "yes in 2 days": 0.3697,
+   "saved per 100": 15.58,
+   "broken %": 0.0899,
+   "pools broken %": 8.0
+  },
+  {
+   "size": "200",
+   "rule": "cukup",
+   "step": true,
+   "lam": 2.0,
+   "z": 2.5,
+   "yes in 2 days": 0.3645,
+   "saved per 100": 16.07,
+   "broken %": 0.0098,
+   "pools broken %": 1.0
+  },
+  {
+   "size": "200",
+   "rule": "cukup",
+   "step": true,
+   "lam": 2.0,
+   "z": 3.0,
+   "yes in 2 days": 0.3624,
+   "saved per 100": 16.52,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "200",
+   "rule": "cukup",
+   "step": true,
+   "lam": 2.0,
+   "z": 3.5,
+   "yes in 2 days": 0.3433,
+   "saved per 100": 16.795,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "200",
+   "rule": "cukup",
+   "step": true,
+   "lam": 2.0,
+   "z": 4.0,
+   "yes in 2 days": 0.3292,
+   "saved per 100": 16.845,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "200",
+   "rule": "cukup",
+   "step": true,
+   "lam": 2.0,
+   "z": 5.0,
+   "yes in 2 days": 0.2989,
+   "saved per 100": 16.955,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "200",
+   "rule": "cukup",
+   "step": true,
+   "lam": 2.0,
+   "z": 6.0,
+   "yes in 2 days": 0.284,
+   "saved per 100": 17.095,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "200",
+   "rule": "no ceiling",
+   "step": true,
+   "lam": 1.0,
+   "z": 3.0,
+   "yes in 2 days": 0.375,
+   "saved per 100": 16.16,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "200",
+   "rule": "no ceiling",
+   "step": true,
+   "lam": 1.0,
+   "z": 10.0,
+   "yes in 2 days": 0.3058,
+   "saved per 100": 15.97,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "pilot",
+   "rule": "full",
+   "step": true,
+   "lam": 0.0,
+   "z": 0.0,
+   "yes in 2 days": 0.2457,
+   "saved per 100": 16.4271,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "pilot",
+   "rule": "full",
+   "step": false,
+   "lam": 0.0,
+   "z": 0.0,
+   "yes in 2 days": 0.2542,
+   "saved per 100": 15.7979,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "pilot",
+   "rule": "average",
+   "step": true,
+   "lam": 0.0,
+   "z": 2.0,
+   "yes in 2 days": 0.2671,
+   "saved per 100": 16.2646,
+   "broken %": 0.1248,
+   "pools broken %": 5.0
+  },
+  {
+   "size": "pilot",
+   "rule": "average",
+   "step": true,
+   "lam": 0.0,
+   "z": 2.5,
+   "yes in 2 days": 0.2553,
+   "saved per 100": 16.4104,
+   "broken %": 0.0042,
+   "pools broken %": 0.1667
+  },
+  {
+   "size": "pilot",
+   "rule": "average",
+   "step": true,
+   "lam": 0.0,
+   "z": 3.0,
+   "yes in 2 days": 0.2472,
+   "saved per 100": 16.4375,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "pilot",
+   "rule": "average",
+   "step": true,
+   "lam": 0.0,
+   "z": 4.0,
+   "yes in 2 days": 0.2457,
+   "saved per 100": 16.4271,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "pilot",
+   "rule": "average",
+   "step": true,
+   "lam": 0.0,
+   "z": 6.0,
+   "yes in 2 days": 0.2457,
+   "saved per 100": 16.4271,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "pilot",
+   "rule": "average",
+   "step": false,
+   "lam": 0.0,
+   "z": 2.0,
+   "yes in 2 days": 0.2708,
+   "saved per 100": 15.7521,
+   "broken %": 0.1808,
+   "pools broken %": 7.1667
+  },
+  {
+   "size": "pilot",
+   "rule": "average",
+   "step": false,
+   "lam": 0.0,
+   "z": 2.5,
+   "yes in 2 days": 0.2604,
+   "saved per 100": 15.8417,
+   "broken %": 0.0082,
+   "pools broken %": 0.3333
+  },
+  {
+   "size": "pilot",
+   "rule": "average",
+   "step": false,
+   "lam": 0.0,
+   "z": 3.0,
+   "yes in 2 days": 0.2549,
+   "saved per 100": 15.8208,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "pilot",
+   "rule": "average",
+   "step": false,
+   "lam": 0.0,
+   "z": 4.0,
+   "yes in 2 days": 0.2542,
+   "saved per 100": 15.7979,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "pilot",
+   "rule": "average",
+   "step": false,
+   "lam": 0.0,
+   "z": 6.0,
+   "yes in 2 days": 0.2542,
+   "saved per 100": 15.7979,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "pilot",
+   "rule": "cukup",
+   "step": true,
+   "lam": 0.3,
+   "z": 2.0,
+   "yes in 2 days": 0.3563,
+   "saved per 100": 15.7396,
+   "broken %": 0.2045,
+   "pools broken %": 7.5
+  },
+  {
+   "size": "pilot",
+   "rule": "cukup",
+   "step": true,
+   "lam": 0.3,
+   "z": 2.5,
+   "yes in 2 days": 0.3402,
+   "saved per 100": 16.0646,
+   "broken %": 0.0569,
+   "pools broken %": 2.3333
+  },
+  {
+   "size": "pilot",
+   "rule": "cukup",
+   "step": true,
+   "lam": 0.3,
+   "z": 3.0,
+   "yes in 2 days": 0.3196,
+   "saved per 100": 16.2271,
+   "broken %": 0.0164,
+   "pools broken %": 0.6667
+  },
+  {
+   "size": "pilot",
+   "rule": "cukup",
+   "step": true,
+   "lam": 0.3,
+   "z": 3.5,
+   "yes in 2 days": 0.3025,
+   "saved per 100": 16.2896,
+   "broken %": 0.0082,
+   "pools broken %": 0.3333
+  },
+  {
+   "size": "pilot",
+   "rule": "cukup",
+   "step": true,
+   "lam": 0.3,
+   "z": 4.0,
+   "yes in 2 days": 0.2871,
+   "saved per 100": 16.3583,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "pilot",
+   "rule": "cukup",
+   "step": true,
+   "lam": 0.3,
+   "z": 5.0,
+   "yes in 2 days": 0.2683,
+   "saved per 100": 16.3646,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "pilot",
+   "rule": "cukup",
+   "step": true,
+   "lam": 0.3,
+   "z": 6.0,
+   "yes in 2 days": 0.2588,
+   "saved per 100": 16.3958,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "pilot",
+   "rule": "cukup",
+   "step": true,
+   "lam": 1.0,
+   "z": 2.0,
+   "yes in 2 days": 0.3579,
+   "saved per 100": 15.6833,
+   "broken %": 0.2044,
+   "pools broken %": 7.6667
+  },
+  {
+   "size": "pilot",
+   "rule": "cukup",
+   "step": true,
+   "lam": 1.0,
+   "z": 2.5,
+   "yes in 2 days": 0.3429,
+   "saved per 100": 16.0188,
+   "broken %": 0.061,
+   "pools broken %": 2.5
+  },
+  {
+   "size": "pilot",
+   "rule": "cukup",
+   "step": true,
+   "lam": 1.0,
+   "z": 3.0,
+   "yes in 2 days": 0.3227,
+   "saved per 100": 16.2104,
+   "broken %": 0.0164,
+   "pools broken %": 0.6667
+  },
+  {
+   "size": "pilot",
+   "rule": "cukup",
+   "step": true,
+   "lam": 1.0,
+   "z": 3.5,
+   "yes in 2 days": 0.3056,
+   "saved per 100": 16.2417,
+   "broken %": 0.0082,
+   "pools broken %": 0.3333
+  },
+  {
+   "size": "pilot",
+   "rule": "cukup",
+   "step": true,
+   "lam": 1.0,
+   "z": 4.0,
+   "yes in 2 days": 0.2911,
+   "saved per 100": 16.3396,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "pilot",
+   "rule": "cukup",
+   "step": true,
+   "lam": 1.0,
+   "z": 5.0,
+   "yes in 2 days": 0.2716,
+   "saved per 100": 16.3583,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "pilot",
+   "rule": "cukup",
+   "step": true,
+   "lam": 1.0,
+   "z": 6.0,
+   "yes in 2 days": 0.2616,
+   "saved per 100": 16.3958,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "pilot",
+   "rule": "cukup",
+   "step": true,
+   "lam": 2.0,
+   "z": 2.0,
+   "yes in 2 days": 0.3588,
+   "saved per 100": 15.6729,
+   "broken %": 0.2004,
+   "pools broken %": 7.6667
+  },
+  {
+   "size": "pilot",
+   "rule": "cukup",
+   "step": true,
+   "lam": 2.0,
+   "z": 2.5,
+   "yes in 2 days": 0.3436,
+   "saved per 100": 15.9938,
+   "broken %": 0.0692,
+   "pools broken %": 2.8333
+  },
+  {
+   "size": "pilot",
+   "rule": "cukup",
+   "step": true,
+   "lam": 2.0,
+   "z": 3.0,
+   "yes in 2 days": 0.3233,
+   "saved per 100": 16.1833,
+   "broken %": 0.0164,
+   "pools broken %": 0.6667
+  },
+  {
+   "size": "pilot",
+   "rule": "cukup",
+   "step": true,
+   "lam": 2.0,
+   "z": 3.5,
+   "yes in 2 days": 0.3063,
+   "saved per 100": 16.2333,
+   "broken %": 0.0082,
+   "pools broken %": 0.3333
+  },
+  {
+   "size": "pilot",
+   "rule": "cukup",
+   "step": true,
+   "lam": 2.0,
+   "z": 4.0,
+   "yes in 2 days": 0.2916,
+   "saved per 100": 16.3333,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "pilot",
+   "rule": "cukup",
+   "step": true,
+   "lam": 2.0,
+   "z": 5.0,
+   "yes in 2 days": 0.2719,
+   "saved per 100": 16.35,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "pilot",
+   "rule": "cukup",
+   "step": true,
+   "lam": 2.0,
+   "z": 6.0,
+   "yes in 2 days": 0.262,
+   "saved per 100": 16.3896,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  },
+  {
+   "size": "pilot",
+   "rule": "no ceiling",
+   "step": true,
+   "lam": 1.0,
+   "z": 3.0,
+   "yes in 2 days": 0.3544,
+   "saved per 100": 15.6354,
+   "broken %": 0.0251,
+   "pools broken %": 1.0
+  },
+  {
+   "size": "pilot",
+   "rule": "no ceiling",
+   "step": true,
+   "lam": 1.0,
+   "z": 10.0,
+   "yes in 2 days": 0.2297,
+   "saved per 100": 14.4896,
+   "broken %": 0.0,
+   "pools broken %": 0.0
+  }
+ ],
+ "pool": [
+  {
+   "rule": "Crowd only, no pool",
+   "bills paid in full": 0.436,
+   "clinic has a yes in 2 days": 0.0778,
+   "RM from crowd": 382625.0,
+   "RM from pool": 0.0,
+   "treatment paid per pool RM": 0.0,
+   "saved (crowd alone would fail)": 0.0,
+   "saved per 100 bills": 0.0,
+   "promises made": 0.0,
+   "promises broken": 0.0,
+   "RM short": 0.0,
+   "largest RM short": 0.0,
+   "gifts placed": 0.0,
+   "gifts that followed a suggestion": 0.0,
+   "long-wait animals saved": 0.0,
+   "cash left": 19350.0,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0
+  },
+  {
+   "rule": "Grant on day 0",
+   "bills paid in full": 0.4561,
+   "clinic has a yes in 2 days": 0.1523,
+   "RM from crowd": 365350.0,
+   "RM from pool": 19225.0,
+   "treatment paid per pool RM": 1.0,
+   "saved (crowd alone would fail)": 24.0,
+   "saved per 100 bills": 2.0084,
+   "promises made": 0.0,
+   "promises broken": 0.0,
+   "RM short": 0.0,
+   "largest RM short": 0.0,
+   "gifts placed": 0.0,
+   "gifts that followed a suggestion": 0.0,
+   "long-wait animals saved": 6.0,
+   "cash left": 125.0,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0
+  },
+  {
+   "rule": "Finish at the deadline",
+   "bills paid in full": 0.5883,
+   "clinic has a yes in 2 days": 0.0778,
+   "RM from crowd": 382625.0,
+   "RM from pool": 19340.0,
+   "treatment paid per pool RM": 3.9695,
+   "saved (crowd alone would fail)": 182.0,
+   "saved per 100 bills": 15.2301,
+   "promises made": 0.0,
+   "promises broken": 0.0,
+   "RM short": 0.0,
+   "largest RM short": 0.0,
+   "gifts placed": 0.0,
+   "gifts that followed a suggestion": 0.0,
+   "long-wait animals saved": 57.0,
+   "cash left": 10.0,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0
+  },
+  {
+   "rule": "Full reserve, no last-day step",
+   "bills paid in full": 0.6042,
+   "clinic has a yes in 2 days": 0.3096,
+   "RM from crowd": 382625.0,
+   "RM from pool": 19325.0,
+   "treatment paid per pool RM": 3.8957,
+   "saved (crowd alone would fail)": 201.0,
+   "saved per 100 bills": 16.8201,
+   "promises made": 667.0,
+   "promises broken": 0.0,
+   "RM short": 0.0,
+   "largest RM short": 0.0,
+   "gifts placed": 0.0,
+   "gifts that followed a suggestion": 0.0,
+   "long-wait animals saved": 57.0,
+   "cash left": 25.0,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0
+  },
+  {
+   "rule": "Full reserve, with last-day step",
+   "bills paid in full": 0.59,
+   "clinic has a yes in 2 days": 0.2527,
+   "RM from crowd": 382625.0,
+   "RM from pool": 19305.0,
+   "treatment paid per pool RM": 3.9448,
+   "saved (crowd alone would fail)": 184.0,
+   "saved per 100 bills": 15.3975,
+   "promises made": 522.0,
+   "promises broken": 0.0,
+   "RM short": 0.0,
+   "largest RM short": 0.0,
+   "gifts placed": 0.0,
+   "gifts that followed a suggestion": 0.0,
+   "long-wait animals saved": 53.0,
+   "cash left": 45.0,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0
+  },
+  {
+   "rule": "Average reserve, no last-day step",
+   "bills paid in full": 0.6,
+   "clinic has a yes in 2 days": 0.3305,
+   "RM from crowd": 382625.0,
+   "RM from pool": 19250.0,
+   "treatment paid per pool RM": 3.7779,
+   "saved (crowd alone would fail)": 196.0,
+   "saved per 100 bills": 16.4017,
+   "promises made": 660.0,
+   "promises broken": 0.0,
+   "RM short": 0.0,
+   "largest RM short": 0.0,
+   "gifts placed": 0.0,
+   "gifts that followed a suggestion": 0.0,
+   "long-wait animals saved": 55.0,
+   "cash left": 100.0,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0
+  },
+  {
+   "rule": "Average reserve, with last-day step",
+   "bills paid in full": 0.5967,
+   "clinic has a yes in 2 days": 0.3305,
+   "RM from crowd": 382625.0,
+   "RM from pool": 19290.0,
+   "treatment paid per pool RM": 3.7543,
+   "saved (crowd alone would fail)": 192.0,
+   "saved per 100 bills": 16.0669,
+   "promises made": 649.0,
+   "promises broken": 0.0,
+   "RM short": 0.0,
+   "largest RM short": 0.0,
+   "gifts placed": 0.0,
+   "gifts that followed a suggestion": 0.0,
+   "long-wait animals saved": 55.0,
+   "cash left": 60.0,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0
+  },
+  {
+   "rule": "Cukup (used)",
+   "bills paid in full": 0.5833,
+   "clinic has a yes in 2 days": 0.3699,
+   "RM from crowd": 382625.0,
+   "RM from pool": 19280.0,
+   "treatment paid per pool RM": 3.6097,
+   "saved (crowd alone would fail)": 176.0,
+   "saved per 100 bills": 14.728,
+   "promises made": 616.0,
+   "promises broken": 0.0,
+   "RM short": 0.0,
+   "largest RM short": 0.0,
+   "gifts placed": 0.0,
+   "gifts that followed a suggestion": 0.0,
+   "long-wait animals saved": 59.0,
+   "cash left": 70.0,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0
+  },
+  {
+   "rule": "Same rule, logistic forecast",
+   "bills paid in full": 0.5833,
+   "clinic has a yes in 2 days": 0.39,
+   "RM from crowd": 382625.0,
+   "RM from pool": 19250.0,
+   "treatment paid per pool RM": 3.5564,
+   "saved (crowd alone would fail)": 176.0,
+   "saved per 100 bills": 14.728,
+   "promises made": 646.0,
+   "promises broken": 0.0,
+   "RM short": 0.0,
+   "largest RM short": 0.0,
+   "gifts placed": 0.0,
+   "gifts that followed a suggestion": 0.0,
+   "long-wait animals saved": 59.0,
+   "cash left": 100.0,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0
+  },
+  {
+   "rule": "Same rule, no ceiling",
+   "bills paid in full": 0.5824,
+   "clinic has a yes in 2 days": 0.3699,
+   "RM from crowd": 382625.0,
+   "RM from pool": 19215.0,
+   "treatment paid per pool RM": 3.5977,
+   "saved (crowd alone would fail)": 175.0,
+   "saved per 100 bills": 14.6444,
+   "promises made": 614.0,
+   "promises broken": 0.0,
+   "RM short": 0.0,
+   "largest RM short": 0.0,
+   "gifts placed": 0.0,
+   "gifts that followed a suggestion": 0.0,
+   "long-wait animals saved": 58.0,
+   "cash left": 135.0,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0
+  },
+  {
+   "rule": "First version: no ceiling, z = 10",
+   "bills paid in full": 0.5983,
+   "clinic has a yes in 2 days": 0.3967,
+   "RM from crowd": 382625.0,
+   "RM from pool": 19255.0,
+   "treatment paid per pool RM": 3.9712,
+   "saved (crowd alone would fail)": 194.0,
+   "saved per 100 bills": 16.2343,
+   "promises made": 648.0,
+   "promises broken": 0.0,
+   "RM short": 0.0,
+   "largest RM short": 0.0,
+   "gifts placed": 0.0,
+   "gifts that followed a suggestion": 0.0,
+   "long-wait animals saved": 65.0,
+   "cash left": 95.0,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0
+  },
+  {
+   "rule": "Cukup, tuned at this size",
+   "bills paid in full": 0.5933,
+   "clinic has a yes in 2 days": 0.3975,
+   "RM from crowd": 382625.0,
+   "RM from pool": 19275.0,
+   "treatment paid per pool RM": 3.9126,
+   "saved (crowd alone would fail)": 188.0,
+   "saved per 100 bills": 15.7322,
+   "promises made": 645.0,
+   "promises broken": 0.0,
+   "RM short": 0.0,
+   "largest RM short": 0.0,
+   "gifts placed": 0.0,
+   "gifts that followed a suggestion": 0.0,
+   "long-wait animals saved": 60.0,
+   "cash left": 75.0,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0
+  },
+  {
+   "rule": "Perfect foresight (speed limit)",
+   "bills paid in full": 0.569,
+   "clinic has a yes in 2 days": 0.5573,
+   "RM from crowd": 382625.0,
+   "RM from pool": 19350.0,
+   "treatment paid per pool RM": 3.6026,
+   "saved (crowd alone would fail)": 159.0,
+   "saved per 100 bills": 13.3054,
+   "promises made": 680.0,
+   "promises broken": 0.0,
+   "RM short": 0.0,
+   "largest RM short": 0.0,
+   "gifts placed": 0.0,
+   "gifts that followed a suggestion": 0.0,
+   "long-wait animals saved": 48.0,
+   "cash left": 0.0,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0
+  }
+ ],
+ "pool_pilot": [
+  {
+   "rule": "Crowd only, no pool",
+   "bills paid in full": 0.422,
+   "clinic has a yes in 2 days": 0.0782,
+   "saved per 100 bills": 0.0,
+   "saved (crowd alone would fail)": 0.0,
+   "long-wait animals saved": 0.0,
+   "RM from crowd": 25530.625,
+   "treatment paid per pool RM": 0.0,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0,
+   "largest RM short": 0.0
+  },
+  {
+   "rule": "Grant on day 0",
+   "bills paid in full": 0.4466,
+   "clinic has a yes in 2 days": 0.1446,
+   "saved per 100 bills": 2.4562,
+   "saved (crowd alone would fail)": 1.965,
+   "long-wait animals saved": 0.545,
+   "RM from crowd": 24559.275,
+   "treatment paid per pool RM": 1.0,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0,
+   "largest RM short": 0.0
+  },
+  {
+   "rule": "Finish at the deadline",
+   "bills paid in full": 0.5835,
+   "clinic has a yes in 2 days": 0.0782,
+   "saved per 100 bills": 16.15,
+   "saved (crowd alone would fail)": 12.92,
+   "long-wait animals saved": 3.235,
+   "RM from crowd": 25530.625,
+   "treatment paid per pool RM": 4.1495,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0,
+   "largest RM short": 0.0
+  },
+  {
+   "rule": "Full reserve, with last-day step",
+   "bills paid in full": 0.5883,
+   "clinic has a yes in 2 days": 0.2401,
+   "saved per 100 bills": 16.6312,
+   "saved (crowd alone would fail)": 13.305,
+   "long-wait animals saved": 3.405,
+   "RM from crowd": 25530.625,
+   "treatment paid per pool RM": 3.97,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0,
+   "largest RM short": 0.0
+  },
+  {
+   "rule": "Full reserve, no last-day step",
+   "bills paid in full": 0.5826,
+   "clinic has a yes in 2 days": 0.2482,
+   "saved per 100 bills": 16.0562,
+   "saved (crowd alone would fail)": 12.845,
+   "long-wait animals saved": 3.33,
+   "RM from crowd": 25530.625,
+   "treatment paid per pool RM": 3.7736,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0,
+   "largest RM short": 0.0
+  },
+  {
+   "rule": "Average reserve, with last-day step",
+   "bills paid in full": 0.5886,
+   "clinic has a yes in 2 days": 0.2499,
+   "saved per 100 bills": 16.6562,
+   "saved (crowd alone would fail)": 13.325,
+   "long-wait animals saved": 3.435,
+   "RM from crowd": 25530.625,
+   "treatment paid per pool RM": 3.9812,
+   "promises broken %": 0.0126,
+   "pools with a broken promise %": 0.5,
+   "largest RM short": 15.0
+  },
+  {
+   "rule": "Average reserve, no last-day step",
+   "bills paid in full": 0.5832,
+   "clinic has a yes in 2 days": 0.2551,
+   "saved per 100 bills": 16.1188,
+   "saved (crowd alone would fail)": 12.895,
+   "long-wait animals saved": 3.3,
+   "RM from crowd": 25530.625,
+   "treatment paid per pool RM": 3.7824,
+   "promises broken %": 0.0124,
+   "pools with a broken promise %": 0.5,
+   "largest RM short": 15.0
+  },
+  {
+   "rule": "Cukup (used)",
+   "bills paid in full": 0.5861,
+   "clinic has a yes in 2 days": 0.3193,
+   "saved per 100 bills": 16.4125,
+   "saved (crowd alone would fail)": 13.13,
+   "long-wait animals saved": 3.435,
+   "RM from crowd": 25530.625,
+   "treatment paid per pool RM": 3.9915,
+   "promises broken %": 0.0246,
+   "pools with a broken promise %": 1.0,
+   "largest RM short": 30.0
+  },
+  {
+   "rule": "Same rule, logistic forecast",
+   "bills paid in full": 0.5874,
+   "clinic has a yes in 2 days": 0.3218,
+   "saved per 100 bills": 16.5375,
+   "saved (crowd alone would fail)": 13.23,
+   "long-wait animals saved": 3.46,
+   "RM from crowd": 25530.625,
+   "treatment paid per pool RM": 3.9617,
+   "promises broken %": 0.0122,
+   "pools with a broken promise %": 0.5,
+   "largest RM short": 20.0
+  },
+  {
+   "rule": "Same rule, no ceiling",
+   "bills paid in full": 0.5811,
+   "clinic has a yes in 2 days": 0.3506,
+   "saved per 100 bills": 15.9062,
+   "saved (crowd alone would fail)": 12.725,
+   "long-wait animals saved": 3.24,
+   "RM from crowd": 25530.625,
+   "treatment paid per pool RM": 3.9908,
+   "promises broken %": 0.0125,
+   "pools with a broken promise %": 0.5,
+   "largest RM short": 30.0
+  },
+  {
+   "rule": "First version: no ceiling, z = 10",
+   "bills paid in full": 0.5688,
+   "clinic has a yes in 2 days": 0.2282,
+   "saved per 100 bills": 14.6812,
+   "saved (crowd alone would fail)": 11.745,
+   "long-wait animals saved": 2.975,
+   "RM from crowd": 25530.625,
+   "treatment paid per pool RM": 3.8913,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0,
+   "largest RM short": 0.0
+  },
+  {
+   "rule": "Perfect foresight (speed limit)",
+   "bills paid in full": 0.5846,
+   "clinic has a yes in 2 days": 0.5711,
+   "saved per 100 bills": 16.2625,
+   "saved (crowd alone would fail)": 13.01,
+   "long-wait animals saved": 3.315,
+   "RM from crowd": 25530.625,
+   "treatment paid per pool RM": 4.1676,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0,
+   "largest RM short": 0.0
+  }
+ ],
+ "pool_rep": [
+  {
+   "rule": "Crowd only, no pool",
+   "bills paid in full": 0.4289,
+   "clinic has a yes in 2 days": 0.0785,
+   "saved per 100 bills": 0.0,
+   "saved (crowd alone would fail)": 0.0,
+   "long-wait animals saved": 0.0,
+   "RM from crowd": 385828.25,
+   "treatment paid per pool RM": 0.0,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0,
+   "largest RM short": 0.0
+  },
+  {
+   "rule": "Grant on day 0",
+   "bills paid in full": 0.4555,
+   "clinic has a yes in 2 days": 0.1555,
+   "saved per 100 bills": 2.6583,
+   "saved (crowd alone would fail)": 31.9,
+   "long-wait animals saved": 8.85,
+   "RM from crowd": 369286.75,
+   "treatment paid per pool RM": 1.0,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0,
+   "largest RM short": 0.0
+  },
+  {
+   "rule": "Finish at the deadline",
+   "bills paid in full": 0.5858,
+   "clinic has a yes in 2 days": 0.0785,
+   "saved per 100 bills": 15.6917,
+   "saved (crowd alone would fail)": 188.3,
+   "long-wait animals saved": 49.85,
+   "RM from crowd": 385828.25,
+   "treatment paid per pool RM": 3.8842,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0,
+   "largest RM short": 0.0
+  },
+  {
+   "rule": "Full reserve, no last-day step",
+   "bills paid in full": 0.601,
+   "clinic has a yes in 2 days": 0.29,
+   "saved per 100 bills": 17.2125,
+   "saved (crowd alone would fail)": 206.55,
+   "long-wait animals saved": 55.9,
+   "RM from crowd": 385828.25,
+   "treatment paid per pool RM": 3.8283,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0,
+   "largest RM short": 0.0
+  },
+  {
+   "rule": "Full reserve, with last-day step",
+   "bills paid in full": 0.5908,
+   "clinic has a yes in 2 days": 0.243,
+   "saved per 100 bills": 16.1958,
+   "saved (crowd alone would fail)": 194.35,
+   "long-wait animals saved": 51.85,
+   "RM from crowd": 385828.25,
+   "treatment paid per pool RM": 3.8064,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0,
+   "largest RM short": 0.0
+  },
+  {
+   "rule": "Average reserve, no last-day step",
+   "bills paid in full": 0.5966,
+   "clinic has a yes in 2 days": 0.3057,
+   "saved per 100 bills": 16.7708,
+   "saved (crowd alone would fail)": 201.25,
+   "long-wait animals saved": 54.2,
+   "RM from crowd": 385828.25,
+   "treatment paid per pool RM": 3.6928,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0,
+   "largest RM short": 0.0
+  },
+  {
+   "rule": "Average reserve, with last-day step",
+   "bills paid in full": 0.5902,
+   "clinic has a yes in 2 days": 0.3083,
+   "saved per 100 bills": 16.1333,
+   "saved (crowd alone would fail)": 193.6,
+   "long-wait animals saved": 51.85,
+   "RM from crowd": 385828.25,
+   "treatment paid per pool RM": 3.57,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0,
+   "largest RM short": 0.0
+  },
+  {
+   "rule": "Cukup (used)",
+   "bills paid in full": 0.5779,
+   "clinic has a yes in 2 days": 0.3689,
+   "saved per 100 bills": 14.9,
+   "saved (crowd alone would fail)": 178.8,
+   "long-wait animals saved": 54.85,
+   "RM from crowd": 385828.25,
+   "treatment paid per pool RM": 3.4456,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0,
+   "largest RM short": 0.0
+  },
+  {
+   "rule": "Same rule, logistic forecast",
+   "bills paid in full": 0.5817,
+   "clinic has a yes in 2 days": 0.3793,
+   "saved per 100 bills": 15.2792,
+   "saved (crowd alone would fail)": 183.35,
+   "long-wait animals saved": 56.2,
+   "RM from crowd": 385828.25,
+   "treatment paid per pool RM": 3.4718,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0,
+   "largest RM short": 0.0
+  },
+  {
+   "rule": "Same rule, no ceiling",
+   "bills paid in full": 0.5775,
+   "clinic has a yes in 2 days": 0.3692,
+   "saved per 100 bills": 14.8625,
+   "saved (crowd alone would fail)": 178.35,
+   "long-wait animals saved": 54.85,
+   "RM from crowd": 385828.25,
+   "treatment paid per pool RM": 3.4387,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0,
+   "largest RM short": 0.0
+  },
+  {
+   "rule": "First version: no ceiling, z = 10",
+   "bills paid in full": 0.5973,
+   "clinic has a yes in 2 days": 0.3899,
+   "saved per 100 bills": 16.8417,
+   "saved (crowd alone would fail)": 202.1,
+   "long-wait animals saved": 60.25,
+   "RM from crowd": 385828.25,
+   "treatment paid per pool RM": 3.9203,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0,
+   "largest RM short": 0.0
+  },
+  {
+   "rule": "Cukup, tuned at this size",
+   "bills paid in full": 0.59,
+   "clinic has a yes in 2 days": 0.3829,
+   "saved per 100 bills": 16.1125,
+   "saved (crowd alone would fail)": 193.35,
+   "long-wait animals saved": 58.2,
+   "RM from crowd": 385828.25,
+   "treatment paid per pool RM": 3.7509,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0,
+   "largest RM short": 0.0
+  },
+  {
+   "rule": "Perfect foresight (speed limit)",
+   "bills paid in full": 0.5691,
+   "clinic has a yes in 2 days": 0.5574,
+   "saved per 100 bills": 14.025,
+   "saved (crowd alone would fail)": 168.3,
+   "long-wait animals saved": 44.85,
+   "RM from crowd": 385828.25,
+   "treatment paid per pool RM": 3.6078,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0,
+   "largest RM short": 0.0
+  }
+ ],
+ "pool_pilot_gain": {
+  "yes_2d_points": {
+   "Grant on day 0": {
+    "mean": 17.47,
+    "range": [
+     16.86,
+     18.09
+    ],
+    "single_markets": [
+     10.0,
+     27.5
+    ]
+   },
+   "Finish at the deadline": {
+    "mean": 24.11,
+    "range": [
+     23.48,
+     24.76
+    ],
+    "single_markets": [
+     15.0,
+     33.8
+    ]
+   },
+   "Full reserve, with last-day step": {
+    "mean": 7.92,
+    "range": [
+     7.46,
+     8.43
+    ],
+    "single_markets": [
+     1.2,
+     15.0
+    ]
+   },
+   "Full reserve, no last-day step": {
+    "mean": 7.11,
+    "range": [
+     6.67,
+     7.58
+    ],
+    "single_markets": [
+     1.2,
+     13.7
+    ]
+   },
+   "Average reserve, with last-day step": {
+    "mean": 6.94,
+    "range": [
+     6.45,
+     7.47
+    ],
+    "single_markets": [
+     1.2,
+     15.0
+    ]
+   },
+   "Average reserve, no last-day step": {
+    "mean": 6.42,
+    "range": [
+     5.98,
+     6.89
+    ],
+    "single_markets": [
+     0.0,
+     12.5
+    ]
+   },
+   "Same rule, logistic forecast": {
+    "mean": -0.24,
+    "range": [
+     -0.57,
+     0.07
+    ],
+    "single_markets": [
+     -5.0,
+     3.8
+    ]
+   },
+   "Same rule, no ceiling": {
+    "mean": -3.13,
+    "range": [
+     -3.61,
+     -2.66
+    ],
+    "single_markets": [
+     -10.1,
+     2.5
+    ]
+   },
+   "First version: no ceiling, z = 10": {
+    "mean": 9.11,
+    "range": [
+     8.59,
+     9.68
+    ],
+    "single_markets": [
+     2.5,
+     17.6
+    ]
+   }
+  },
+  "saved_per_100": {
+   "Grant on day 0": {
+    "mean": 13.96,
+    "range": [
+     13.66,
+     14.26
+    ],
+    "single_markets": [
+     10.0,
+     17.6
+    ]
+   },
+   "Finish at the deadline": {
+    "mean": 0.26,
+    "range": [
+     0.11,
+     0.41
+    ],
+    "single_markets": [
+     -1.3,
+     2.5
+    ]
+   },
+   "Full reserve, with last-day step": {
+    "mean": -0.22,
+    "range": [
+     -0.32,
+     -0.12
+    ],
+    "single_markets": [
+     -1.2,
+     1.2
+    ]
+   },
+   "Full reserve, no last-day step": {
+    "mean": 0.36,
+    "range": [
+     0.21,
+     0.5
+    ],
+    "single_markets": [
+     -1.2,
+     2.5
+    ]
+   },
+   "Average reserve, with last-day step": {
+    "mean": -0.24,
+    "range": [
+     -0.34,
+     -0.14
+    ],
+    "single_markets": [
+     -1.3,
+     1.2
+    ]
+   },
+   "Average reserve, no last-day step": {
+    "mean": 0.29,
+    "range": [
+     0.16,
+     0.43
+    ],
+    "single_markets": [
+     -1.2,
+     2.5
+    ]
+   },
+   "Same rule, logistic forecast": {
+    "mean": -0.12,
+    "range": [
+     -0.22,
+     -0.04
+    ],
+    "single_markets": [
+     -1.2,
+     1.2
+    ]
+   },
+   "Same rule, no ceiling": {
+    "mean": 0.51,
+    "range": [
+     0.37,
+     0.64
+    ],
+    "single_markets": [
+     -1.2,
+     2.5
+    ]
+   },
+   "First version: no ceiling, z = 10": {
+    "mean": 1.73,
+    "range": [
+     1.52,
+     1.94
+    ],
+    "single_markets": [
+     -1.2,
+     5.0
+    ]
+   }
+  }
+ },
+ "pool_gain": {
+  "yes_2d_points": {
+   "Grant on day 0": {
+    "mean": 21.35,
+    "range": [
+     20.62,
+     22.03
+    ],
+    "single_markets": [
+     18.4,
+     24.7
+    ]
+   },
+   "Finish at the deadline": {
+    "mean": 29.04,
+    "range": [
+     28.36,
+     29.72
+    ],
+    "single_markets": [
+     26.2,
+     32.3
+    ]
+   },
+   "Full reserve, no last-day step": {
+    "mean": 7.89,
+    "range": [
+     7.22,
+     8.59
+    ],
+    "single_markets": [
+     5.5,
+     11.0
+    ]
+   },
+   "Full reserve, with last-day step": {
+    "mean": 12.59,
+    "range": [
+     11.95,
+     13.24
+    ],
+    "single_markets": [
+     9.8,
+     15.1
+    ]
+   },
+   "Average reserve, no last-day step": {
+    "mean": 6.32,
+    "range": [
+     5.66,
+     7.01
+    ],
+    "single_markets": [
+     3.7,
+     9.0
+    ]
+   },
+   "Average reserve, with last-day step": {
+    "mean": 6.06,
+    "range": [
+     5.33,
+     6.78
+    ],
+    "single_markets": [
+     3.5,
+     8.6
+    ]
+   },
+   "Same rule, logistic forecast": {
+    "mean": -1.04,
+    "range": [
+     -1.48,
+     -0.57
+    ],
+    "single_markets": [
+     -2.5,
+     1.1
+    ]
+   },
+   "Same rule, no ceiling": {
+    "mean": -0.03,
+    "range": [
+     -0.11,
+     0.02
+    ],
+    "single_markets": [
+     -0.0,
+     0.0
+    ]
+   },
+   "First version: no ceiling, z = 10": {
+    "mean": -2.1,
+    "range": [
+     -2.66,
+     -1.53
+    ],
+    "single_markets": [
+     -4.7,
+     0.4
+    ]
+   },
+   "Cukup, tuned at this size": {
+    "mean": -1.4,
+    "range": [
+     -1.84,
+     -1.0
+    ],
+    "single_markets": [
+     -3.4,
+     0.3
+    ]
+   }
+  },
+  "saved_per_100": {
+   "Grant on day 0": {
+    "mean": 12.24,
+    "range": [
+     11.9,
+     12.6
+    ],
+    "single_markets": [
+     11.2,
+     13.8
+    ]
+   },
+   "Finish at the deadline": {
+    "mean": -0.79,
+    "range": [
+     -1.05,
+     -0.5
+    ],
+    "single_markets": [
+     -1.5,
+     0.5
+    ]
+   },
+   "Full reserve, no last-day step": {
+    "mean": -2.31,
+    "range": [
+     -2.55,
+     -2.07
+    ],
+    "single_markets": [
+     -3.2,
+     -1.2
+    ]
+   },
+   "Full reserve, with last-day step": {
+    "mean": -1.3,
+    "range": [
+     -1.53,
+     -1.05
+    ],
+    "single_markets": [
+     -2.3,
+     -0.4
+    ]
+   },
+   "Average reserve, no last-day step": {
+    "mean": -1.87,
+    "range": [
+     -2.08,
+     -1.65
+    ],
+    "single_markets": [
+     -2.6,
+     -1.1
+    ]
+   },
+   "Average reserve, with last-day step": {
+    "mean": -1.23,
+    "range": [
+     -1.43,
+     -1.01
+    ],
+    "single_markets": [
+     -2.0,
+     -0.4
+    ]
+   },
+   "Same rule, logistic forecast": {
+    "mean": -0.38,
+    "range": [
+     -0.56,
+     -0.2
+    ],
+    "single_markets": [
+     -1.1,
+     0.4
+    ]
+   },
+   "Same rule, no ceiling": {
+    "mean": 0.04,
+    "range": [
+     0.01,
+     0.07
+    ],
+    "single_markets": [
+     -0.0,
+     0.2
+    ]
+   },
+   "First version: no ceiling, z = 10": {
+    "mean": -1.94,
+    "range": [
+     -2.15,
+     -1.73
+    ],
+    "single_markets": [
+     -2.8,
+     -1.1
+    ]
+   },
+   "Cukup, tuned at this size": {
+    "mean": -1.21,
+    "range": [
+     -1.36,
+     -1.05
+    ],
+    "single_markets": [
+     -1.7,
+     -0.3
+    ]
+   }
+  }
+ },
+ "main_rival": {
+  "pilot": "Full reserve, with last-day step",
+  "large": "Full reserve, no last-day step"
+ },
+ "pool_risk": [
+  {
+   "giving": "as expected",
+   "rule": "Cukup (used)",
+   "pools": 1000,
+   "promises": 41111,
+   "broken": 14,
+   "broken, % of promises": 0.034,
+   "pools with one or more, %": 1.3,
+   "95% interval": [
+    0.7,
+    2.2
+   ],
+   "RM short, average": 36,
+   "RM short, largest": 105,
+   "clinic has a yes in 2 days": 0.323,
+   "saved per 100 bills": 16.42
+  },
+  {
+   "giving": "as expected",
+   "rule": "Earlier setting: z = 2, lambda = 0.3",
+   "pools": 1000,
+   "promises": 40861,
+   "broken": 93,
+   "broken, % of promises": 0.228,
+   "pools with one or more, %": 8.7,
+   "95% interval": [
+    7.0,
+    10.6
+   ],
+   "RM short, average": 34,
+   "RM short, largest": 160,
+   "clinic has a yes in 2 days": 0.3568,
+   "saved per 100 bills": 15.97
+  },
+  {
+   "giving": "as expected",
+   "rule": "Average reserve, with last-day step",
+   "pools": 1000,
+   "promises": 39896,
+   "broken": 5,
+   "broken, % of promises": 0.013,
+   "pools with one or more, %": 0.5,
+   "95% interval": [
+    0.2,
+    1.2
+   ],
+   "RM short, average": 13,
+   "RM short, largest": 25,
+   "clinic has a yes in 2 days": 0.2547,
+   "saved per 100 bills": 16.71
+  },
+  {
+   "giving": "40% less, from the first day",
+   "rule": "Cukup (used)",
+   "pools": 300,
+   "promises": 8506,
+   "broken": 16,
+   "broken, % of promises": 0.188,
+   "pools with one or more, %": 4.67,
+   "95% interval": [
+    2.6,
+    7.7
+   ],
+   "RM short, average": 23,
+   "RM short, largest": 75,
+   "clinic has a yes in 2 days": 0.2122,
+   "saved per 100 bills": 16.38
+  },
+  {
+   "giving": "40% less, from the first day",
+   "rule": "Earlier setting: z = 2, lambda = 0.3",
+   "pools": 300,
+   "promises": 8194,
+   "broken": 83,
+   "broken, % of promises": 1.013,
+   "pools with one or more, %": 24.0,
+   "95% interval": [
+    19.3,
+    29.2
+   ],
+   "RM short, average": 37,
+   "RM short, largest": 210,
+   "clinic has a yes in 2 days": 0.2367,
+   "saved per 100 bills": 15.39
+  },
+  {
+   "giving": "40% less, from the first day",
+   "rule": "Average reserve, with last-day step",
+   "pools": 300,
+   "promises": 8475,
+   "broken": 1,
+   "broken, % of promises": 0.012,
+   "pools with one or more, %": 0.33,
+   "95% interval": [
+    0.0,
+    1.8
+   ],
+   "RM short, average": 5,
+   "RM short, largest": 5,
+   "clinic has a yes in 2 days": 0.1751,
+   "saved per 100 bills": 16.69
+  }
+ ],
+ "pool_pilot_broken": {
+  "broken": 14,
+  "made": 41111,
+  "RM_short_each": 36,
+  "RM_short_largest": 105,
+  "pools_%": 1.3,
+  "pools_%_95": [
+   0.7,
+   2.2
+  ],
+  "markets": 1000
+ },
+ "urgent_first": {
+  "markets": 1000,
+  "bills_per_market": 80,
+  "guess_share_marked_urgent": 0.25,
+  "who_can_be_urgent": "surgery and illness bills",
+  "urgent_bills": 12135,
+  "other_bills": 67865,
+  "average_bill_RM": {
+   "urgent": 677,
+   "others": 493
+  },
+  "markets_where_the_order_changed_nothing_%": 66.0,
+  "usual_order": {
+   "urgent_yes_in_2_days_%": {
+    "mean": 20.61,
+    "range": [
+     20.0,
+     21.25
+    ]
+   },
+   "others_yes_in_2_days_%": {
+    "mean": 34.34,
+    "range": [
+     34.01,
+     34.69
+    ]
+   },
+   "urgent_yes_in_14_days_%": {
+    "mean": 43.49,
+    "range": [
+     42.76,
+     44.24
+    ]
+   },
+   "saved_per_100": {
+    "mean": 16.42,
+    "range": [
+     16.29,
+     16.56
+    ]
+   },
+   "pools_ever_paid_late_%": {
+    "mean": 0.7,
+    "range": [
+     0.3,
+     1.2
+    ]
+   }
+  },
+  "urgent_first": {
+   "urgent_yes_in_2_days_%": {
+    "mean": 21.24,
+    "range": [
+     20.63,
+     21.88
+    ]
+   },
+   "others_yes_in_2_days_%": {
+    "mean": 33.91,
+    "range": [
+     33.6,
+     34.27
+    ]
+   },
+   "urgent_yes_in_14_days_%": {
+    "mean": 44.7,
+    "range": [
+     43.97,
+     45.46
+    ]
+   },
+   "saved_per_100": {
+    "mean": 16.41,
+    "range": [
+     16.27,
+     16.54
+    ]
+   },
+   "pools_ever_paid_late_%": {
+    "mean": 0.4,
+    "range": [
+     0.1,
+     0.7
+    ]
+   }
+  },
+  "difference": {
+   "urgent_yes_in_2_days_%": {
+    "mean": 0.63,
+    "range": [
+     0.46,
+     0.8
+    ]
+   },
+   "others_yes_in_2_days_%": {
+    "mean": -0.43,
+    "range": [
+     -0.52,
+     -0.34
+    ]
+   },
+   "urgent_yes_in_14_days_%": {
+    "mean": 1.2,
+    "range": [
+     1.03,
+     1.38
+    ]
+   },
+   "saved_per_100": {
+    "mean": -0.01,
+    "range": [
+     -0.04,
+     0.01
+    ]
+   },
+   "pools_ever_paid_late_%": {
+    "mean": -0.3,
+    "range": [
+     -0.6,
+     -0.1
+    ]
+   }
+  }
+ },
+ "first_part": {
+  "first_part_RM": 100,
+  "tried": "at once",
+  "markets": 2000,
+  "bills_per_market": 80,
+  "urgent_bills": 23945,
+  "guess_share_marked_urgent": 0.25,
+  "seeds": {
+   "development": "70000 to 70999",
+   "test": "80000 to 81999",
+   "test, giving 40% below the forecast": "84000 to 85999",
+   "test, more bills marked urgent": "87000 to 87999"
+  },
+  "choice": {
+   "limit_pools_late_%": 2.0,
+   "limit_fewer_saved_per_100": 0.2,
+   "settings_that_pass": 0,
+   "table": [
+    {
+     "first part, RM": 100,
+     "tried": "at once",
+     "safe in 2 days, % of urgent bills": 96.27,
+     "the same with today's rule, %": 57.6,
+     "bills saved per 100, less than today": 0.26,
+     "pools that ever paid late, %": 0.6
+    },
+    {
+     "first part, RM": 100,
+     "tried": "after the whole bills",
+     "safe in 2 days, % of urgent bills": 94.91,
+     "the same with today's rule, %": 57.6,
+     "bills saved per 100, less than today": 0.26,
+     "pools that ever paid late, %": 0.5
+    },
+    {
+     "first part, RM": 150,
+     "tried": "at once",
+     "safe in 2 days, % of urgent bills": 89.68,
+     "the same with today's rule, %": 44.99,
+     "bills saved per 100, less than today": 0.61,
+     "pools that ever paid late, %": 0.6
+    },
+    {
+     "first part, RM": 150,
+     "tried": "after the whole bills",
+     "safe in 2 days, % of urgent bills": 86.89,
+     "the same with today's rule, %": 44.99,
+     "bills saved per 100, less than today": 0.55,
+     "pools that ever paid late, %": 0.6
+    },
+    {
+     "first part, RM": 200,
+     "tried": "at once",
+     "safe in 2 days, % of urgent bills": 78.97,
+     "the same with today's rule, %": 37.15,
+     "bills saved per 100, less than today": 0.99,
+     "pools that ever paid late, %": 0.7
+    },
+    {
+     "first part, RM": 200,
+     "tried": "after the whole bills",
+     "safe in 2 days, % of urgent bills": 75.05,
+     "the same with today's rule, %": 37.15,
+     "bills saved per 100, less than today": 0.8,
+     "pools that ever paid late, %": 0.7
+    },
+    {
+     "first part, RM": 250,
+     "tried": "at once",
+     "safe in 2 days, % of urgent bills": 66.99,
+     "the same with today's rule, %": 31.55,
+     "bills saved per 100, less than today": 1.22,
+     "pools that ever paid late, %": 0.6
+    },
+    {
+     "first part, RM": 250,
+     "tried": "after the whole bills",
+     "safe in 2 days, % of urgent bills": 62.27,
+     "the same with today's rule, %": 31.55,
+     "bills saved per 100, less than today": 0.88,
+     "pools that ever paid late, %": 0.7
+    },
+    {
+     "first part, RM": 300,
+     "tried": "at once",
+     "safe in 2 days, % of urgent bills": 55.05,
+     "the same with today's rule, %": 28.16,
+     "bills saved per 100, less than today": 1.19,
+     "pools that ever paid late, %": 0.6
+    },
+    {
+     "first part, RM": 300,
+     "tried": "after the whole bills",
+     "safe in 2 days, % of urgent bills": 51.44,
+     "the same with today's rule, %": 28.16,
+     "bills saved per 100, less than today": 0.79,
+     "pools that ever paid late, %": 0.8
+    }
+   ]
+  },
+  "today": {
+   "urgent_whole_yes_in_2_days_%": {
+    "mean": 21.31,
+    "range": [
+     20.88,
+     21.75
+    ]
+   },
+   "urgent_first_part_safe_in_2_days_%": {
+    "mean": 58.1,
+    "range": [
+     57.59,
+     58.61
+    ]
+   },
+   "urgent_first_part_safe_in_14_days_%": {
+    "mean": 90.22,
+    "range": [
+     89.9,
+     90.54
+    ]
+   },
+   "urgent_whole_yes_in_14_days_%": {
+    "mean": 44.94,
+    "range": [
+     44.4,
+     45.43
+    ]
+   },
+   "others_yes_in_2_days_%": {
+    "mean": 33.86,
+    "range": [
+     33.62,
+     34.11
+    ]
+   },
+   "others_yes_in_14_days_%": {
+    "mean": 56.49,
+    "range": [
+     56.27,
+     56.72
+    ]
+   },
+   "saved_per_100": {
+    "mean": 16.33,
+    "range": [
+     16.24,
+     16.43
+    ]
+   },
+   "urgent_saved_per_100_urgent_bills": {
+    "mean": 12.62,
+    "range": [
+     12.27,
+     12.96
+    ]
+   },
+   "others_saved_per_100_other_bills": {
+    "mean": 16.99,
+    "range": [
+     16.87,
+     17.1
+    ]
+   },
+   "pools_ever_paid_late_%": {
+    "mean": 1.0,
+    "range": [
+     0.65,
+     1.35
+    ]
+   },
+   "RM_to_parts_of_unfinished_bills_per_100_bills": {
+    "mean": 0.0,
+    "range": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "with_the_first_part": {
+   "urgent_whole_yes_in_2_days_%": {
+    "mean": 21.67,
+    "range": [
+     21.25,
+     22.11
+    ]
+   },
+   "urgent_first_part_safe_in_2_days_%": {
+    "mean": 95.99,
+    "range": [
+     95.75,
+     96.21
+    ]
+   },
+   "urgent_first_part_safe_in_14_days_%": {
+    "mean": 99.85,
+    "range": [
+     99.81,
+     99.89
+    ]
+   },
+   "urgent_whole_yes_in_14_days_%": {
+    "mean": 45.07,
+    "range": [
+     44.55,
+     45.59
+    ]
+   },
+   "others_yes_in_2_days_%": {
+    "mean": 33.5,
+    "range": [
+     33.25,
+     33.74
+    ]
+   },
+   "others_yes_in_14_days_%": {
+    "mean": 55.98,
+    "range": [
+     55.75,
+     56.21
+    ]
+   },
+   "saved_per_100": {
+    "mean": 16.05,
+    "range": [
+     15.96,
+     16.15
+    ]
+   },
+   "urgent_saved_per_100_urgent_bills": {
+    "mean": 12.8,
+    "range": [
+     12.45,
+     13.15
+    ]
+   },
+   "others_saved_per_100_other_bills": {
+    "mean": 16.62,
+    "range": [
+     16.51,
+     16.74
+    ]
+   },
+   "pools_ever_paid_late_%": {
+    "mean": 1.0,
+    "range": [
+     0.65,
+     1.35
+    ]
+   },
+   "RM_to_parts_of_unfinished_bills_per_100_bills": {
+    "mean": 40.27,
+    "range": [
+     38.25,
+     42.35
+    ]
+   }
+  },
+  "difference": {
+   "urgent_whole_yes_in_2_days_%": {
+    "mean": 0.36,
+    "range": [
+     0.18,
+     0.55
+    ]
+   },
+   "urgent_first_part_safe_in_2_days_%": {
+    "mean": 37.89,
+    "range": [
+     37.37,
+     38.39
+    ]
+   },
+   "urgent_first_part_safe_in_14_days_%": {
+    "mean": 9.63,
+    "range": [
+     9.32,
+     9.95
+    ]
+   },
+   "urgent_whole_yes_in_14_days_%": {
+    "mean": 0.13,
+    "range": [
+     -0.03,
+     0.29
+    ]
+   },
+   "others_yes_in_2_days_%": {
+    "mean": -0.37,
+    "range": [
+     -0.47,
+     -0.27
+    ]
+   },
+   "others_yes_in_14_days_%": {
+    "mean": -0.51,
+    "range": [
+     -0.57,
+     -0.45
+    ]
+   },
+   "saved_per_100": {
+    "mean": -0.28,
+    "range": [
+     -0.31,
+     -0.25
+    ]
+   },
+   "urgent_saved_per_100_urgent_bills": {
+    "mean": 0.18,
+    "range": [
+     0.04,
+     0.33
+    ]
+   },
+   "others_saved_per_100_other_bills": {
+    "mean": -0.36,
+    "range": [
+     -0.41,
+     -0.32
+    ]
+   },
+   "pools_ever_paid_late_%": {
+    "mean": 0.0,
+    "range": [
+     -0.35,
+     0.35
+    ]
+   },
+   "RM_to_parts_of_unfinished_bills_per_100_bills": {
+    "mean": 40.27,
+    "range": [
+     38.25,
+     42.35
+    ]
+   }
+  },
+  "pools_that_ever_paid_late": {
+   "today": {
+    "pools": 20,
+    "of": 2000,
+    "share_%": 1.0,
+    "95%_interval": [
+     0.6,
+     1.5
+    ]
+   },
+   "with_the_first_part": {
+    "pools": 20,
+    "of": 2000,
+    "share_%": 1.0,
+    "95%_interval": [
+     0.6,
+     1.5
+    ]
+   }
+  },
+  "saved_bills": {
+   "urgent": {
+    "today": 3021,
+    "with_the_first_part": 3065,
+    "difference": 44,
+    "range": [
+     9,
+     78
+    ]
+   },
+   "others": {
+    "today": 23110,
+    "with_the_first_part": 22617,
+    "difference": -493,
+    "range": [
+     -553,
+     -434
+    ]
+   }
+  },
+  "parts": {
+   "part_promises": 20218,
+   "per_100_urgent_bills": 84.4,
+   "average_RM_kept_ready_on_the_day_of_the_promise": {
+    "mean": 60.5,
+    "range": [
+     60.2,
+     60.7
+    ]
+   },
+   "whole_bill_promised_later_%": 40.8,
+   "bill_paid_in_full_in_the_end_%": 46.4,
+   "bill_never_finished_%": 53.6,
+   "pool_paid_something_on_the_due_date_%": 7.2,
+   "average_RM_paid_then": 44,
+   "parts_not_paid_in_full_on_the_day": 0,
+   "average_days_from_the_promise_to_the_due_date": {
+    "mean": 19.9,
+    "range": [
+     19.9,
+     20.0
+    ]
+   },
+   "never_finished_and_first_part_only_from_gifts_%": {
+    "mean": 46.4,
+    "range": [
+     45.8,
+     47.0
+    ]
+   },
+   "chance_that_strangers_finish_the_bill_under_1%_at_the_promise_%": {
+    "mean": 8.2,
+    "range": [
+     7.9,
+     8.5
+    ]
+   },
+   "chance_that_strangers_finish_the_bill_under_10%_at_the_promise_%": {
+    "mean": 25.3,
+    "range": [
+     24.9,
+     25.8
+    ]
+   }
+  },
+  "of_every_100_bills": {
+   "urgent_bills": 15.0,
+   "more_urgent_bills_with_a_safe_first_part_in_2_days": 5.7,
+   "fewer_other_bills_with_a_yes_in_2_days": 0.31,
+   "fewer_bills_saved": 0.28
+  },
+  "no_forecast_keeps_every_ringgit": {
+   "today": {
+    "urgent_whole_yes_in_2_days_%": {
+     "mean": 21.31,
+     "range": [
+      20.88,
+      21.75
+     ]
+    },
+    "urgent_first_part_safe_in_2_days_%": {
+     "mean": 58.1,
+     "range": [
+      57.59,
+      58.61
+     ]
+    },
+    "urgent_first_part_safe_in_14_days_%": {
+     "mean": 90.22,
+     "range": [
+      89.9,
+      90.54
+     ]
+    },
+    "urgent_whole_yes_in_14_days_%": {
+     "mean": 44.94,
+     "range": [
+      44.4,
+      45.43
+     ]
+    },
+    "others_yes_in_2_days_%": {
+     "mean": 33.86,
+     "range": [
+      33.62,
+      34.11
+     ]
+    },
+    "others_yes_in_14_days_%": {
+     "mean": 56.49,
+     "range": [
+      56.27,
+      56.72
+     ]
+    },
+    "saved_per_100": {
+     "mean": 16.33,
+     "range": [
+      16.24,
+      16.43
+     ]
+    },
+    "urgent_saved_per_100_urgent_bills": {
+     "mean": 12.62,
+     "range": [
+      12.27,
+      12.96
+     ]
+    },
+    "others_saved_per_100_other_bills": {
+     "mean": 16.99,
+     "range": [
+      16.87,
+      17.1
+     ]
+    },
+    "pools_ever_paid_late_%": {
+     "mean": 1.0,
+     "range": [
+      0.65,
+      1.35
+     ]
+    },
+    "RM_to_parts_of_unfinished_bills_per_100_bills": {
+     "mean": 0.0,
+     "range": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "with_the_first_part": {
+    "urgent_whole_yes_in_2_days_%": {
+     "mean": 21.93,
+     "range": [
+      21.52,
+      22.39
+     ]
+    },
+    "urgent_first_part_safe_in_2_days_%": {
+     "mean": 93.49,
+     "range": [
+      93.22,
+      93.77
+     ]
+    },
+    "urgent_first_part_safe_in_14_days_%": {
+     "mean": 99.84,
+     "range": [
+      99.79,
+      99.88
+     ]
+    },
+    "urgent_whole_yes_in_14_days_%": {
+     "mean": 45.23,
+     "range": [
+      44.69,
+      45.73
+     ]
+    },
+    "others_yes_in_2_days_%": {
+     "mean": 32.9,
+     "range": [
+      32.65,
+      33.14
+     ]
+    },
+    "others_yes_in_14_days_%": {
+     "mean": 55.88,
+     "range": [
+      55.65,
+      56.11
+     ]
+    },
+    "saved_per_100": {
+     "mean": 16.1,
+     "range": [
+      16.01,
+      16.2
+     ]
+    },
+    "urgent_saved_per_100_urgent_bills": {
+     "mean": 12.95,
+     "range": [
+      12.6,
+      13.29
+     ]
+    },
+    "others_saved_per_100_other_bills": {
+     "mean": 16.66,
+     "range": [
+      16.54,
+      16.77
+     ]
+    },
+    "pools_ever_paid_late_%": {
+     "mean": 0.85,
+     "range": [
+      0.5,
+      1.15
+     ]
+    },
+    "RM_to_parts_of_unfinished_bills_per_100_bills": {
+     "mean": 40.32,
+     "range": [
+      38.3,
+      42.39
+     ]
+    }
+   },
+   "difference": {
+    "urgent_whole_yes_in_2_days_%": {
+     "mean": 0.62,
+     "range": [
+      0.42,
+      0.83
+     ]
+    },
+    "urgent_first_part_safe_in_2_days_%": {
+     "mean": 35.4,
+     "range": [
+      34.89,
+      35.91
+     ]
+    },
+    "urgent_first_part_safe_in_14_days_%": {
+     "mean": 9.61,
+     "range": [
+      9.3,
+      9.93
+     ]
+    },
+    "urgent_whole_yes_in_14_days_%": {
+     "mean": 0.29,
+     "range": [
+      0.13,
+      0.46
+     ]
+    },
+    "others_yes_in_2_days_%": {
+     "mean": -0.96,
+     "range": [
+      -1.08,
+      -0.85
+     ]
+    },
+    "others_yes_in_14_days_%": {
+     "mean": -0.61,
+     "range": [
+      -0.67,
+      -0.54
+     ]
+    },
+    "saved_per_100": {
+     "mean": -0.23,
+     "range": [
+      -0.27,
+      -0.2
+     ]
+    },
+    "urgent_saved_per_100_urgent_bills": {
+     "mean": 0.33,
+     "range": [
+      0.17,
+      0.48
+     ]
+    },
+    "others_saved_per_100_other_bills": {
+     "mean": -0.33,
+     "range": [
+      -0.38,
+      -0.28
+     ]
+    },
+    "pools_ever_paid_late_%": {
+     "mean": -0.15,
+     "range": [
+      -0.45,
+      0.15
+     ]
+    },
+    "RM_to_parts_of_unfinished_bills_per_100_bills": {
+     "mean": 40.32,
+     "range": [
+      38.3,
+      42.39
+     ]
+    }
+   },
+   "pools_that_ever_paid_late": {
+    "today": {
+     "pools": 20,
+     "of": 2000,
+     "share_%": 1.0,
+     "95%_interval": [
+      0.6,
+      1.5
+     ]
+    },
+    "with_the_first_part": {
+     "pools": 17,
+     "of": 2000,
+     "share_%": 0.85,
+     "95%_interval": [
+      0.5,
+      1.4
+     ]
+    }
+   },
+   "saved_bills": {
+    "urgent": {
+     "today": 3021,
+     "with_the_first_part": 3100,
+     "difference": 79,
+     "range": [
+      42,
+      115
+     ]
+    },
+    "others": {
+     "today": 23110,
+     "with_the_first_part": 22662,
+     "difference": -448,
+     "range": [
+      -513,
+      -385
+     ]
+    }
+   },
+   "parts": {
+    "part_promises": 18233,
+    "per_100_urgent_bills": 76.1,
+    "average_RM_kept_ready_on_the_day_of_the_promise": {
+     "mean": 88.1,
+     "range": [
+      87.8,
+      88.4
+     ]
+    },
+    "whole_bill_promised_later_%": 39.6,
+    "bill_paid_in_full_in_the_end_%": 44.5,
+    "bill_never_finished_%": 55.5,
+    "pool_paid_something_on_the_due_date_%": 8.0,
+    "average_RM_paid_then": 44,
+    "parts_not_paid_in_full_on_the_day": 0,
+    "average_days_from_the_promise_to_the_due_date": {
+     "mean": 19.8,
+     "range": [
+      19.8,
+      19.9
+     ]
+    },
+    "never_finished_and_first_part_only_from_gifts_%": {
+     "mean": 47.5,
+     "range": [
+      46.9,
+      48.1
+     ]
+    },
+    "chance_that_strangers_finish_the_bill_under_1%_at_the_promise_%": {
+     "mean": 8.2,
+     "range": [
+      7.9,
+      8.6
+     ]
+    },
+    "chance_that_strangers_finish_the_bill_under_10%_at_the_promise_%": {
+     "mean": 28.7,
+     "range": [
+      28.2,
+      29.3
+     ]
+    }
+   },
+   "against_the_rule_with_the_forecast": {
+    "urgent_whole_yes_in_2_days_%": {
+     "mean": 0.26,
+     "range": [
+      0.12,
+      0.41
+     ]
+    },
+    "urgent_first_part_safe_in_2_days_%": {
+     "mean": -2.49,
+     "range": [
+      -2.69,
+      -2.29
+     ]
+    },
+    "urgent_first_part_safe_in_14_days_%": {
+     "mean": -0.02,
+     "range": [
+      -0.05,
+      0.02
+     ]
+    },
+    "urgent_whole_yes_in_14_days_%": {
+     "mean": 0.16,
+     "range": [
+      0.05,
+      0.27
+     ]
+    },
+    "others_yes_in_2_days_%": {
+     "mean": -0.6,
+     "range": [
+      -0.67,
+      -0.52
+     ]
+    },
+    "others_yes_in_14_days_%": {
+     "mean": -0.1,
+     "range": [
+      -0.13,
+      -0.06
+     ]
+    },
+    "saved_per_100": {
+     "mean": 0.05,
+     "range": [
+      0.03,
+      0.07
+     ]
+    },
+    "urgent_saved_per_100_urgent_bills": {
+     "mean": 0.15,
+     "range": [
+      0.05,
+      0.24
+     ]
+    },
+    "others_saved_per_100_other_bills": {
+     "mean": 0.03,
+     "range": [
+      0.01,
+      0.06
+     ]
+    },
+    "pools_ever_paid_late_%": {
+     "mean": -0.15,
+     "range": [
+      -0.35,
+      0.05
+     ]
+    },
+    "RM_to_parts_of_unfinished_bills_per_100_bills": {
+     "mean": 0.04,
+     "range": [
+      -0.32,
+      0.41
+     ]
+    }
+   }
+  },
+  "pool_twice_as_large": {
+   "today": {
+    "urgent_whole_yes_in_2_days_%": {
+     "mean": 30.75,
+     "range": [
+      30.28,
+      31.24
+     ]
+    },
+    "urgent_first_part_safe_in_2_days_%": {
+     "mean": 62.47,
+     "range": [
+      61.97,
+      62.97
+     ]
+    },
+    "urgent_first_part_safe_in_14_days_%": {
+     "mean": 91.65,
+     "range": [
+      91.34,
+      91.94
+     ]
+    },
+    "urgent_whole_yes_in_14_days_%": {
+     "mean": 53.76,
+     "range": [
+      53.22,
+      54.27
+     ]
+    },
+    "others_yes_in_2_days_%": {
+     "mean": 44.4,
+     "range": [
+      44.12,
+      44.68
+     ]
+    },
+    "others_yes_in_14_days_%": {
+     "mean": 64.92,
+     "range": [
+      64.69,
+      65.14
+     ]
+    },
+    "saved_per_100": {
+     "mean": 23.91,
+     "range": [
+      23.8,
+      24.02
+     ]
+    },
+    "urgent_saved_per_100_urgent_bills": {
+     "mean": 20.53,
+     "range": [
+      20.11,
+      20.94
+     ]
+    },
+    "others_saved_per_100_other_bills": {
+     "mean": 24.5,
+     "range": [
+      24.37,
+      24.64
+     ]
+    },
+    "pools_ever_paid_late_%": {
+     "mean": 0.2,
+     "range": [
+      0.05,
+      0.4
+     ]
+    },
+    "RM_to_parts_of_unfinished_bills_per_100_bills": {
+     "mean": 0.0,
+     "range": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "with_the_first_part": {
+    "urgent_whole_yes_in_2_days_%": {
+     "mean": 31.28,
+     "range": [
+      30.8,
+      31.76
+     ]
+    },
+    "urgent_first_part_safe_in_2_days_%": {
+     "mean": 97.87,
+     "range": [
+      97.7,
+      98.04
+     ]
+    },
+    "urgent_first_part_safe_in_14_days_%": {
+     "mean": 99.95,
+     "range": [
+      99.93,
+      99.98
+     ]
+    },
+    "urgent_whole_yes_in_14_days_%": {
+     "mean": 53.97,
+     "range": [
+      53.44,
+      54.49
+     ]
+    },
+    "others_yes_in_2_days_%": {
+     "mean": 44.13,
+     "range": [
+      43.86,
+      44.4
+     ]
+    },
+    "others_yes_in_14_days_%": {
+     "mean": 64.56,
+     "range": [
+      64.33,
+      64.78
+     ]
+    },
+    "saved_per_100": {
+     "mean": 23.74,
+     "range": [
+      23.63,
+      23.85
+     ]
+    },
+    "urgent_saved_per_100_urgent_bills": {
+     "mean": 20.78,
+     "range": [
+      20.39,
+      21.19
+     ]
+    },
+    "others_saved_per_100_other_bills": {
+     "mean": 24.26,
+     "range": [
+      24.12,
+      24.39
+     ]
+    },
+    "pools_ever_paid_late_%": {
+     "mean": 0.15,
+     "range": [
+      0.05,
+      0.3
+     ]
+    },
+    "RM_to_parts_of_unfinished_bills_per_100_bills": {
+     "mean": 34.61,
+     "range": [
+      32.67,
+      36.53
+     ]
+    }
+   },
+   "difference": {
+    "urgent_whole_yes_in_2_days_%": {
+     "mean": 0.53,
+     "range": [
+      0.33,
+      0.73
+     ]
+    },
+    "urgent_first_part_safe_in_2_days_%": {
+     "mean": 35.4,
+     "range": [
+      34.89,
+      35.9
+     ]
+    },
+    "urgent_first_part_safe_in_14_days_%": {
+     "mean": 8.31,
+     "range": [
+      8.01,
+      8.61
+     ]
+    },
+    "urgent_whole_yes_in_14_days_%": {
+     "mean": 0.22,
+     "range": [
+      0.05,
+      0.39
+     ]
+    },
+    "others_yes_in_2_days_%": {
+     "mean": -0.27,
+     "range": [
+      -0.37,
+      -0.16
+     ]
+    },
+    "others_yes_in_14_days_%": {
+     "mean": -0.36,
+     "range": [
+      -0.42,
+      -0.3
+     ]
+    },
+    "saved_per_100": {
+     "mean": -0.17,
+     "range": [
+      -0.2,
+      -0.14
+     ]
+    },
+    "urgent_saved_per_100_urgent_bills": {
+     "mean": 0.25,
+     "range": [
+      0.1,
+      0.41
+     ]
+    },
+    "others_saved_per_100_other_bills": {
+     "mean": -0.24,
+     "range": [
+      -0.28,
+      -0.2
+     ]
+    },
+    "pools_ever_paid_late_%": {
+     "mean": -0.05,
+     "range": [
+      -0.2,
+      0.1
+     ]
+    },
+    "RM_to_parts_of_unfinished_bills_per_100_bills": {
+     "mean": 34.61,
+     "range": [
+      32.67,
+      36.53
+     ]
+    }
+   },
+   "pools_that_ever_paid_late": {
+    "today": {
+     "pools": 4,
+     "of": 2000,
+     "share_%": 0.2,
+     "95%_interval": [
+      0.1,
+      0.5
+     ]
+    },
+    "with_the_first_part": {
+     "pools": 3,
+     "of": 2000,
+     "share_%": 0.15,
+     "95%_interval": [
+      0.0,
+      0.4
+     ]
+    }
+   },
+   "saved_bills": {
+    "urgent": {
+     "today": 4915,
+     "with_the_first_part": 4976,
+     "difference": 61,
+     "range": [
+      24,
+      98
+     ]
+    },
+    "others": {
+     "today": 33339,
+     "with_the_first_part": 33007,
+     "difference": -332,
+     "range": [
+      -387,
+      -276
+     ]
+    }
+   },
+   "parts": {
+    "part_promises": 19353,
+    "per_100_urgent_bills": 80.8,
+    "average_RM_kept_ready_on_the_day_of_the_promise": {
+     "mean": 62.3,
+     "range": [
+      62.1,
+      62.6
+     ]
+    },
+    "whole_bill_promised_later_%": 47.3,
+    "bill_paid_in_full_in_the_end_%": 51.6,
+    "bill_never_finished_%": 48.4,
+    "pool_paid_something_on_the_due_date_%": 6.5,
+    "average_RM_paid_then": 44,
+    "parts_not_paid_in_full_on_the_day": 0,
+    "average_days_from_the_promise_to_the_due_date": {
+     "mean": 19.7,
+     "range": [
+      19.7,
+      19.8
+     ]
+    },
+    "never_finished_and_first_part_only_from_gifts_%": {
+     "mean": 41.9,
+     "range": [
+      41.3,
+      42.5
+     ]
+    },
+    "chance_that_strangers_finish_the_bill_under_1%_at_the_promise_%": {
+     "mean": 8.8,
+     "range": [
+      8.5,
+      9.1
+     ]
+    },
+    "chance_that_strangers_finish_the_bill_under_10%_at_the_promise_%": {
+     "mean": 26.2,
+     "range": [
+      25.7,
+      26.8
+     ]
+    }
+   },
+   "today_against_the_usual_pool": {
+    "urgent_whole_yes_in_2_days_%": {
+     "mean": 9.44,
+     "range": [
+      9.06,
+      9.83
+     ]
+    },
+    "urgent_first_part_safe_in_2_days_%": {
+     "mean": 4.37,
+     "range": [
+      4.15,
+      4.61
+     ]
+    },
+    "urgent_first_part_safe_in_14_days_%": {
+     "mean": 1.42,
+     "range": [
+      1.3,
+      1.55
+     ]
+    },
+    "urgent_whole_yes_in_14_days_%": {
+     "mean": 8.82,
+     "range": [
+      8.5,
+      9.14
+     ]
+    },
+    "others_yes_in_2_days_%": {
+     "mean": 10.53,
+     "range": [
+      10.32,
+      10.76
+     ]
+    },
+    "others_yes_in_14_days_%": {
+     "mean": 8.43,
+     "range": [
+      8.31,
+      8.55
+     ]
+    },
+    "saved_per_100": {
+     "mean": 7.58,
+     "range": [
+      7.52,
+      7.64
+     ]
+    },
+    "urgent_saved_per_100_urgent_bills": {
+     "mean": 7.91,
+     "range": [
+      7.61,
+      8.2
+     ]
+    },
+    "others_saved_per_100_other_bills": {
+     "mean": 7.52,
+     "range": [
+      7.44,
+      7.6
+     ]
+    },
+    "pools_ever_paid_late_%": {
+     "mean": -0.8,
+     "range": [
+      -1.2,
+      -0.4
+     ]
+    },
+    "RM_to_parts_of_unfinished_bills_per_100_bills": {
+     "mean": 0.0,
+     "range": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "giving_40%_below_the_forecast": {
+   "markets": 2000,
+   "today": {
+    "urgent_whole_yes_in_2_days_%": {
+     "mean": 11.38,
+     "range": [
+      11.04,
+      11.75
+     ]
+    },
+    "urgent_first_part_safe_in_2_days_%": {
+     "mean": 39.0,
+     "range": [
+      38.48,
+      39.51
+     ]
+    },
+    "urgent_first_part_safe_in_14_days_%": {
+     "mean": 76.97,
+     "range": [
+      76.53,
+      77.42
+     ]
+    },
+    "urgent_whole_yes_in_14_days_%": {
+     "mean": 26.06,
+     "range": [
+      25.58,
+      26.56
+     ]
+    },
+    "others_yes_in_2_days_%": {
+     "mean": 22.73,
+     "range": [
+      22.54,
+      22.93
+     ]
+    },
+    "others_yes_in_14_days_%": {
+     "mean": 38.97,
+     "range": [
+      38.77,
+      39.19
+     ]
+    },
+    "saved_per_100": {
+     "mean": 16.4,
+     "range": [
+      16.31,
+      16.5
+     ]
+    },
+    "urgent_saved_per_100_urgent_bills": {
+     "mean": 10.72,
+     "range": [
+      10.41,
+      11.03
+     ]
+    },
+    "others_saved_per_100_other_bills": {
+     "mean": 17.41,
+     "range": [
+      17.29,
+      17.52
+     ]
+    },
+    "pools_ever_paid_late_%": {
+     "mean": 3.75,
+     "range": [
+      3.1,
+      4.45
+     ]
+    },
+    "RM_to_parts_of_unfinished_bills_per_100_bills": {
+     "mean": 0.0,
+     "range": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "with_the_first_part": {
+    "urgent_whole_yes_in_2_days_%": {
+     "mean": 11.48,
+     "range": [
+      11.15,
+      11.83
+     ]
+    },
+    "urgent_first_part_safe_in_2_days_%": {
+     "mean": 89.0,
+     "range": [
+      88.63,
+      89.37
+     ]
+    },
+    "urgent_first_part_safe_in_14_days_%": {
+     "mean": 98.68,
+     "range": [
+      98.55,
+      98.81
+     ]
+    },
+    "urgent_whole_yes_in_14_days_%": {
+     "mean": 25.75,
+     "range": [
+      25.27,
+      26.24
+     ]
+    },
+    "others_yes_in_2_days_%": {
+     "mean": 21.88,
+     "range": [
+      21.68,
+      22.07
+     ]
+    },
+    "others_yes_in_14_days_%": {
+     "mean": 37.99,
+     "range": [
+      37.79,
+      38.2
+     ]
+    },
+    "saved_per_100": {
+     "mean": 15.61,
+     "range": [
+      15.51,
+      15.7
+     ]
+    },
+    "urgent_saved_per_100_urgent_bills": {
+     "mean": 10.54,
+     "range": [
+      10.24,
+      10.87
+     ]
+    },
+    "others_saved_per_100_other_bills": {
+     "mean": 16.5,
+     "range": [
+      16.39,
+      16.61
+     ]
+    },
+    "pools_ever_paid_late_%": {
+     "mean": 4.0,
+     "range": [
+      3.3,
+      4.75
+     ]
+    },
+    "RM_to_parts_of_unfinished_bills_per_100_bills": {
+     "mean": 114.65,
+     "range": [
+      111.07,
+      117.97
+     ]
+    }
+   },
+   "difference": {
+    "urgent_whole_yes_in_2_days_%": {
+     "mean": 0.1,
+     "range": [
+      -0.1,
+      0.29
+     ]
+    },
+    "urgent_first_part_safe_in_2_days_%": {
+     "mean": 50.0,
+     "range": [
+      49.46,
+      50.57
+     ]
+    },
+    "urgent_first_part_safe_in_14_days_%": {
+     "mean": 21.7,
+     "range": [
+      21.28,
+      22.15
+     ]
+    },
+    "urgent_whole_yes_in_14_days_%": {
+     "mean": -0.31,
+     "range": [
+      -0.5,
+      -0.11
+     ]
+    },
+    "others_yes_in_2_days_%": {
+     "mean": -0.85,
+     "range": [
+      -0.97,
+      -0.74
+     ]
+    },
+    "others_yes_in_14_days_%": {
+     "mean": -0.98,
+     "range": [
+      -1.07,
+      -0.91
+     ]
+    },
+    "saved_per_100": {
+     "mean": -0.8,
+     "range": [
+      -0.84,
+      -0.75
+     ]
+    },
+    "urgent_saved_per_100_urgent_bills": {
+     "mean": -0.17,
+     "range": [
+      -0.36,
+      0.02
+     ]
+    },
+    "others_saved_per_100_other_bills": {
+     "mean": -0.91,
+     "range": [
+      -0.96,
+      -0.85
+     ]
+    },
+    "pools_ever_paid_late_%": {
+     "mean": 0.25,
+     "range": [
+      -0.45,
+      0.95
+     ]
+    },
+    "RM_to_parts_of_unfinished_bills_per_100_bills": {
+     "mean": 114.65,
+     "range": [
+      111.07,
+      117.97
+     ]
+    }
+   },
+   "pools_that_ever_paid_late": {
+    "today": {
+     "pools": 75,
+     "of": 2000,
+     "share_%": 3.75,
+     "95%_interval": [
+      3.0,
+      4.7
+     ]
+    },
+    "with_the_first_part": {
+     "pools": 80,
+     "of": 2000,
+     "share_%": 4.0,
+     "95%_interval": [
+      3.2,
+      5.0
+     ]
+    }
+   },
+   "saved_bills": {
+    "urgent": {
+     "today": 2575,
+     "with_the_first_part": 2533,
+     "difference": -42,
+     "range": [
+      -85,
+      5
+     ]
+    },
+    "others": {
+     "today": 23671,
+     "with_the_first_part": 22439,
+     "difference": -1232,
+     "range": [
+      -1311,
+      -1152
+     ]
+    }
+   },
+   "parts": {
+    "part_promises": 20036,
+    "per_100_urgent_bills": 83.4,
+    "average_RM_kept_ready_on_the_day_of_the_promise": {
+     "mean": 59.1,
+     "range": [
+      58.8,
+      59.3
+     ]
+    },
+    "whole_bill_promised_later_%": 22.5,
+    "bill_paid_in_full_in_the_end_%": 26.1,
+    "bill_never_finished_%": 73.9,
+    "pool_paid_something_on_the_due_date_%": 18.7,
+    "average_RM_paid_then": 49,
+    "parts_not_paid_in_full_on_the_day": 9,
+    "average_days_from_the_promise_to_the_due_date": {
+     "mean": 19.6,
+     "range": [
+      19.6,
+      19.7
+     ]
+    },
+    "never_finished_and_first_part_only_from_gifts_%": {
+     "mean": 55.2,
+     "range": [
+      54.6,
+      55.7
+     ]
+    },
+    "chance_that_strangers_finish_the_bill_under_1%_at_the_promise_%": {
+     "mean": 9.1,
+     "range": [
+      8.8,
+      9.4
+     ]
+    },
+    "chance_that_strangers_finish_the_bill_under_10%_at_the_promise_%": {
+     "mean": 29.3,
+     "range": [
+      28.8,
+      29.8
+     ]
+    }
+   }
+  },
+  "first_part_of_RM200": {
+   "today": {
+    "urgent_whole_yes_in_2_days_%": {
+     "mean": 21.31,
+     "range": [
+      20.88,
+      21.75
+     ]
+    },
+    "urgent_first_part_safe_in_2_days_%": {
+     "mean": 37.0,
+     "range": [
+      36.46,
+      37.52
+     ]
+    },
+    "urgent_first_part_safe_in_14_days_%": {
+     "mean": 77.04,
+     "range": [
+      76.6,
+      77.49
+     ]
+    },
+    "urgent_whole_yes_in_14_days_%": {
+     "mean": 44.94,
+     "range": [
+      44.4,
+      45.43
+     ]
+    },
+    "others_yes_in_2_days_%": {
+     "mean": 33.86,
+     "range": [
+      33.62,
+      34.11
+     ]
+    },
+    "others_yes_in_14_days_%": {
+     "mean": 56.49,
+     "range": [
+      56.27,
+      56.72
+     ]
+    },
+    "saved_per_100": {
+     "mean": 16.33,
+     "range": [
+      16.24,
+      16.43
+     ]
+    },
+    "urgent_saved_per_100_urgent_bills": {
+     "mean": 12.62,
+     "range": [
+      12.27,
+      12.96
+     ]
+    },
+    "others_saved_per_100_other_bills": {
+     "mean": 16.99,
+     "range": [
+      16.87,
+      17.1
+     ]
+    },
+    "pools_ever_paid_late_%": {
+     "mean": 1.0,
+     "range": [
+      0.65,
+      1.35
+     ]
+    },
+    "RM_to_parts_of_unfinished_bills_per_100_bills": {
+     "mean": 0.0,
+     "range": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "with_the_first_part": {
+    "urgent_whole_yes_in_2_days_%": {
+     "mean": 21.55,
+     "range": [
+      21.14,
+      22.01
+     ]
+    },
+    "urgent_first_part_safe_in_2_days_%": {
+     "mean": 79.22,
+     "range": [
+      78.71,
+      79.71
+     ]
+    },
+    "urgent_first_part_safe_in_14_days_%": {
+     "mean": 96.03,
+     "range": [
+      95.81,
+      96.25
+     ]
+    },
+    "urgent_whole_yes_in_14_days_%": {
+     "mean": 45.28,
+     "range": [
+      44.77,
+      45.8
+     ]
+    },
+    "others_yes_in_2_days_%": {
+     "mean": 32.33,
+     "range": [
+      32.08,
+      32.59
+     ]
+    },
+    "others_yes_in_14_days_%": {
+     "mean": 54.98,
+     "range": [
+      54.75,
+      55.2
+     ]
+    },
+    "saved_per_100": {
+     "mean": 15.32,
+     "range": [
+      15.22,
+      15.42
+     ]
+    },
+    "urgent_saved_per_100_urgent_bills": {
+     "mean": 13.2,
+     "range": [
+      12.85,
+      13.54
+     ]
+    },
+    "others_saved_per_100_other_bills": {
+     "mean": 15.69,
+     "range": [
+      15.57,
+      15.81
+     ]
+    },
+    "pools_ever_paid_late_%": {
+     "mean": 0.6,
+     "range": [
+      0.35,
+      0.9
+     ]
+    },
+    "RM_to_parts_of_unfinished_bills_per_100_bills": {
+     "mean": 150.3,
+     "range": [
+      145.18,
+      155.48
+     ]
+    }
+   },
+   "difference": {
+    "urgent_whole_yes_in_2_days_%": {
+     "mean": 0.24,
+     "range": [
+      -0.0,
+      0.48
+     ]
+    },
+    "urgent_first_part_safe_in_2_days_%": {
+     "mean": 42.22,
+     "range": [
+      41.66,
+      42.79
+     ]
+    },
+    "urgent_first_part_safe_in_14_days_%": {
+     "mean": 18.99,
+     "range": [
+      18.59,
+      19.4
+     ]
+    },
+    "urgent_whole_yes_in_14_days_%": {
+     "mean": 0.35,
+     "range": [
+      0.15,
+      0.55
+     ]
+    },
+    "others_yes_in_2_days_%": {
+     "mean": -1.53,
+     "range": [
+      -1.68,
+      -1.38
+     ]
+    },
+    "others_yes_in_14_days_%": {
+     "mean": -1.51,
+     "range": [
+      -1.6,
+      -1.43
+     ]
+    },
+    "saved_per_100": {
+     "mean": -1.01,
+     "range": [
+      -1.06,
+      -0.97
+     ]
+    },
+    "urgent_saved_per_100_urgent_bills": {
+     "mean": 0.58,
+     "range": [
+      0.39,
+      0.78
+     ]
+    },
+    "others_saved_per_100_other_bills": {
+     "mean": -1.3,
+     "range": [
+      -1.36,
+      -1.23
+     ]
+    },
+    "pools_ever_paid_late_%": {
+     "mean": -0.4,
+     "range": [
+      -0.8,
+      0.0
+     ]
+    },
+    "RM_to_parts_of_unfinished_bills_per_100_bills": {
+     "mean": 150.3,
+     "range": [
+      145.18,
+      155.48
+     ]
+    }
+   },
+   "pools_that_ever_paid_late": {
+    "today": {
+     "pools": 20,
+     "of": 2000,
+     "share_%": 1.0,
+     "95%_interval": [
+      0.6,
+      1.5
+     ]
+    },
+    "with_the_first_part": {
+     "pools": 12,
+     "of": 2000,
+     "share_%": 0.6,
+     "95%_interval": [
+      0.3,
+      1.0
+     ]
+    }
+   },
+   "saved_bills": {
+    "urgent": {
+     "today": 3021,
+     "with_the_first_part": 3161,
+     "difference": 140,
+     "range": [
+      93,
+      187
+     ]
+    },
+    "others": {
+     "today": 23110,
+     "with_the_first_part": 21347,
+     "difference": -1763,
+     "range": [
+      -1849,
+      -1676
+     ]
+    }
+   },
+   "parts": {
+    "part_promises": 18485,
+    "per_100_urgent_bills": 77.2,
+    "average_RM_kept_ready_on_the_day_of_the_promise": {
+     "mean": 116.5,
+     "range": [
+      115.8,
+      117.3
+     ]
+    },
+    "whole_bill_promised_later_%": 40.6,
+    "bill_paid_in_full_in_the_end_%": 46.0,
+    "bill_never_finished_%": 54.0,
+    "pool_paid_something_on_the_due_date_%": 16.8,
+    "average_RM_paid_then": 77,
+    "parts_not_paid_in_full_on_the_day": 0,
+    "average_days_from_the_promise_to_the_due_date": {
+     "mean": 19.0,
+     "range": [
+      18.9,
+      19.1
+     ]
+    },
+    "never_finished_and_first_part_only_from_gifts_%": {
+     "mean": 37.1,
+     "range": [
+      36.5,
+      37.7
+     ]
+    },
+    "chance_that_strangers_finish_the_bill_under_1%_at_the_promise_%": {
+     "mean": 9.7,
+     "range": [
+      9.4,
+      10.1
+     ]
+    },
+    "chance_that_strangers_finish_the_bill_under_10%_at_the_promise_%": {
+     "mean": 30.5,
+     "range": [
+      29.9,
+      31.0
+     ]
+    }
+   }
+  },
+  "RM_a_market": {
+   "gifts_left_on_bills_never_full": 8642,
+   "came_into_the_pool": 1269
+  },
+  "if_clinics_mark_more_bills": {
+   "markets": 1000,
+   "who_can_be_urgent": "surgery and illness bills",
+   "25%": {
+    "urgent_per_100_bills": 15.0,
+    "today": {
+     "urgent_whole_yes_in_2_days_%": {
+      "mean": 21.41,
+      "range": [
+       20.75,
+       22.07
+      ]
+     },
+     "urgent_first_part_safe_in_2_days_%": {
+      "mean": 57.87,
+      "range": [
+       57.1,
+       58.62
+      ]
+     },
+     "urgent_first_part_safe_in_14_days_%": {
+      "mean": 90.55,
+      "range": [
+       90.08,
+       90.96
+      ]
+     },
+     "urgent_whole_yes_in_14_days_%": {
+      "mean": 45.17,
+      "range": [
+       44.39,
+       45.95
+      ]
+     },
+     "others_yes_in_2_days_%": {
+      "mean": 34.28,
+      "range": [
+       33.93,
+       34.63
+      ]
+     },
+     "others_yes_in_14_days_%": {
+      "mean": 56.61,
+      "range": [
+       56.29,
+       56.92
+      ]
+     },
+     "saved_per_100": {
+      "mean": 16.31,
+      "range": [
+       16.17,
+       16.44
+      ]
+     },
+     "urgent_saved_per_100_urgent_bills": {
+      "mean": 12.93,
+      "range": [
+       12.44,
+       13.44
+      ]
+     },
+     "others_saved_per_100_other_bills": {
+      "mean": 16.9,
+      "range": [
+       16.74,
+       17.05
+      ]
+     },
+     "pools_ever_paid_late_%": {
+      "mean": 1.1,
+      "range": [
+       0.6,
+       1.7
+      ]
+     },
+     "RM_to_parts_of_unfinished_bills_per_100_bills": {
+      "mean": 0.0,
+      "range": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "with_the_first_part": {
+     "urgent_whole_yes_in_2_days_%": {
+      "mean": 21.87,
+      "range": [
+       21.19,
+       22.51
+      ]
+     },
+     "urgent_first_part_safe_in_2_days_%": {
+      "mean": 95.94,
+      "range": [
+       95.61,
+       96.25
+      ]
+     },
+     "urgent_first_part_safe_in_14_days_%": {
+      "mean": 99.83,
+      "range": [
+       99.77,
+       99.89
+      ]
+     },
+     "urgent_whole_yes_in_14_days_%": {
+      "mean": 45.17,
+      "range": [
+       44.41,
+       45.95
+      ]
+     },
+     "others_yes_in_2_days_%": {
+      "mean": 33.9,
+      "range": [
+       33.56,
+       34.25
+      ]
+     },
+     "others_yes_in_14_days_%": {
+      "mean": 56.23,
+      "range": [
+       55.91,
+       56.55
+      ]
+     },
+     "saved_per_100": {
+      "mean": 16.11,
+      "range": [
+       15.98,
+       16.24
+      ]
+     },
+     "urgent_saved_per_100_urgent_bills": {
+      "mean": 13.01,
+      "range": [
+       12.53,
+       13.51
+      ]
+     },
+     "others_saved_per_100_other_bills": {
+      "mean": 16.65,
+      "range": [
+       16.5,
+       16.8
+      ]
+     },
+     "pools_ever_paid_late_%": {
+      "mean": 0.7,
+      "range": [
+       0.3,
+       1.1
+      ]
+     },
+     "RM_to_parts_of_unfinished_bills_per_100_bills": {
+      "mean": 39.46,
+      "range": [
+       36.86,
+       42.32
+      ]
+     }
+    },
+    "difference": {
+     "urgent_whole_yes_in_2_days_%": {
+      "mean": 0.46,
+      "range": [
+       0.21,
+       0.71
+      ]
+     },
+     "urgent_first_part_safe_in_2_days_%": {
+      "mean": 38.07,
+      "range": [
+       37.37,
+       38.81
+      ]
+     },
+     "urgent_first_part_safe_in_14_days_%": {
+      "mean": 9.29,
+      "range": [
+       8.89,
+       9.74
+      ]
+     },
+     "urgent_whole_yes_in_14_days_%": {
+      "mean": -0.01,
+      "range": [
+       -0.23,
+       0.21
+      ]
+     },
+     "others_yes_in_2_days_%": {
+      "mean": -0.37,
+      "range": [
+       -0.51,
+       -0.22
+      ]
+     },
+     "others_yes_in_14_days_%": {
+      "mean": -0.38,
+      "range": [
+       -0.47,
+       -0.3
+      ]
+     },
+     "saved_per_100": {
+      "mean": -0.2,
+      "range": [
+       -0.25,
+       -0.16
+      ]
+     },
+     "urgent_saved_per_100_urgent_bills": {
+      "mean": 0.08,
+      "range": [
+       -0.12,
+       0.29
+      ]
+     },
+     "others_saved_per_100_other_bills": {
+      "mean": -0.25,
+      "range": [
+       -0.31,
+       -0.2
+      ]
+     },
+     "pools_ever_paid_late_%": {
+      "mean": -0.4,
+      "range": [
+       -0.8,
+       -0.1
+      ]
+     },
+     "RM_to_parts_of_unfinished_bills_per_100_bills": {
+      "mean": 39.46,
+      "range": [
+       36.86,
+       42.32
+      ]
+     }
+    },
+    "pools_that_ever_paid_late": {
+     "today": {
+      "pools": 11,
+      "of": 1000,
+      "share_%": 1.1,
+      "95%_interval": [
+       0.6,
+       2.0
+      ]
+     },
+     "with_the_first_part": {
+      "pools": 7,
+      "of": 1000,
+      "share_%": 0.7,
+      "95%_interval": [
+       0.3,
+       1.4
+      ]
+     }
+    },
+    "saved_bills": {
+     "urgent": {
+      "today": 1547,
+      "with_the_first_part": 1557,
+      "difference": 10,
+      "range": [
+       -14,
+       35
+      ]
+     },
+     "others": {
+      "today": 11500,
+      "with_the_first_part": 11328,
+      "difference": -172,
+      "range": [
+       -210,
+       -133
+      ]
+     }
+    }
+   },
+   "50%": {
+    "urgent_per_100_bills": 30.0,
+    "today": {
+     "urgent_whole_yes_in_2_days_%": {
+      "mean": 21.61,
+      "range": [
+       21.13,
+       22.1
+      ]
+     },
+     "urgent_first_part_safe_in_2_days_%": {
+      "mean": 57.99,
+      "range": [
+       57.45,
+       58.5
+      ]
+     },
+     "urgent_first_part_safe_in_14_days_%": {
+      "mean": 90.67,
+      "range": [
+       90.36,
+       90.98
+      ]
+     },
+     "urgent_whole_yes_in_14_days_%": {
+      "mean": 45.01,
+      "range": [
+       44.47,
+       45.53
+      ]
+     },
+     "others_yes_in_2_days_%": {
+      "mean": 36.79,
+      "range": [
+       36.4,
+       37.17
+      ]
+     },
+     "others_yes_in_14_days_%": {
+      "mean": 59.1,
+      "range": [
+       58.75,
+       59.44
+      ]
+     },
+     "saved_per_100": {
+      "mean": 16.3,
+      "range": [
+       16.17,
+       16.43
+      ]
+     },
+     "urgent_saved_per_100_urgent_bills": {
+      "mean": 12.64,
+      "range": [
+       12.32,
+       12.95
+      ]
+     },
+     "others_saved_per_100_other_bills": {
+      "mean": 17.87,
+      "range": [
+       17.68,
+       18.06
+      ]
+     },
+     "pools_ever_paid_late_%": {
+      "mean": 1.1,
+      "range": [
+       0.6,
+       1.7
+      ]
+     },
+     "RM_to_parts_of_unfinished_bills_per_100_bills": {
+      "mean": 0.0,
+      "range": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "with_the_first_part": {
+     "urgent_whole_yes_in_2_days_%": {
+      "mean": 21.76,
+      "range": [
+       21.26,
+       22.23
+      ]
+     },
+     "urgent_first_part_safe_in_2_days_%": {
+      "mean": 95.61,
+      "range": [
+       95.36,
+       95.85
+      ]
+     },
+     "urgent_first_part_safe_in_14_days_%": {
+      "mean": 99.8,
+      "range": [
+       99.75,
+       99.84
+      ]
+     },
+     "urgent_whole_yes_in_14_days_%": {
+      "mean": 44.83,
+      "range": [
+       44.27,
+       45.35
+      ]
+     },
+     "others_yes_in_2_days_%": {
+      "mean": 36.07,
+      "range": [
+       35.71,
+       36.44
+      ]
+     },
+     "others_yes_in_14_days_%": {
+      "mean": 58.25,
+      "range": [
+       57.91,
+       58.61
+      ]
+     },
+     "saved_per_100": {
+      "mean": 15.86,
+      "range": [
+       15.73,
+       15.99
+      ]
+     },
+     "urgent_saved_per_100_urgent_bills": {
+      "mean": 12.49,
+      "range": [
+       12.17,
+       12.82
+      ]
+     },
+     "others_saved_per_100_other_bills": {
+      "mean": 17.31,
+      "range": [
+       17.1,
+       17.5
+      ]
+     },
+     "pools_ever_paid_late_%": {
+      "mean": 0.7,
+      "range": [
+       0.3,
+       1.2
+      ]
+     },
+     "RM_to_parts_of_unfinished_bills_per_100_bills": {
+      "mean": 77.3,
+      "range": [
+       73.31,
+       81.31
+      ]
+     }
+    },
+    "difference": {
+     "urgent_whole_yes_in_2_days_%": {
+      "mean": 0.14,
+      "range": [
+       -0.11,
+       0.38
+      ]
+     },
+     "urgent_first_part_safe_in_2_days_%": {
+      "mean": 37.62,
+      "range": [
+       37.1,
+       38.16
+      ]
+     },
+     "urgent_first_part_safe_in_14_days_%": {
+      "mean": 9.12,
+      "range": [
+       8.82,
+       9.43
+      ]
+     },
+     "urgent_whole_yes_in_14_days_%": {
+      "mean": -0.18,
+      "range": [
+       -0.37,
+       0.01
+      ]
+     },
+     "others_yes_in_2_days_%": {
+      "mean": -0.72,
+      "range": [
+       -0.93,
+       -0.51
+      ]
+     },
+     "others_yes_in_14_days_%": {
+      "mean": -0.85,
+      "range": [
+       -0.96,
+       -0.73
+      ]
+     },
+     "saved_per_100": {
+      "mean": -0.44,
+      "range": [
+       -0.5,
+       -0.38
+      ]
+     },
+     "urgent_saved_per_100_urgent_bills": {
+      "mean": -0.15,
+      "range": [
+       -0.32,
+       0.02
+      ]
+     },
+     "others_saved_per_100_other_bills": {
+      "mean": -0.57,
+      "range": [
+       -0.65,
+       -0.48
+      ]
+     },
+     "pools_ever_paid_late_%": {
+      "mean": -0.4,
+      "range": [
+       -0.9,
+       0.0
+      ]
+     },
+     "RM_to_parts_of_unfinished_bills_per_100_bills": {
+      "mean": 77.3,
+      "range": [
+       73.31,
+       81.31
+      ]
+     }
+    },
+    "pools_that_ever_paid_late": {
+     "today": {
+      "pools": 11,
+      "of": 1000,
+      "share_%": 1.1,
+      "95%_interval": [
+       0.6,
+       2.0
+      ]
+     },
+     "with_the_first_part": {
+      "pools": 7,
+      "of": 1000,
+      "share_%": 0.7,
+      "95%_interval": [
+       0.3,
+       1.4
+      ]
+     }
+    },
+    "saved_bills": {
+     "urgent": {
+      "today": 3029,
+      "with_the_first_part": 2993,
+      "difference": -36,
+      "range": [
+       -78,
+       5
+      ]
+     },
+     "others": {
+      "today": 10015,
+      "with_the_first_part": 9698,
+      "difference": -317,
+      "range": [
+       -366,
+       -267
+      ]
+     }
+    }
+   },
+   "100%": {
+    "urgent_per_100_bills": 59.9,
+    "today": {
+     "urgent_whole_yes_in_2_days_%": {
+      "mean": 21.3,
+      "range": [
+       20.95,
+       21.64
+      ]
+     },
+     "urgent_first_part_safe_in_2_days_%": {
+      "mean": 58.05,
+      "range": [
+       57.7,
+       58.39
+      ]
+     },
+     "urgent_first_part_safe_in_14_days_%": {
+      "mean": 90.4,
+      "range": [
+       90.18,
+       90.62
+      ]
+     },
+     "urgent_whole_yes_in_14_days_%": {
+      "mean": 44.46,
+      "range": [
+       44.09,
+       44.85
+      ]
+     },
+     "others_yes_in_2_days_%": {
+      "mean": 48.46,
+      "range": [
+       47.92,
+       49.0
+      ]
+     },
+     "others_yes_in_14_days_%": {
+      "mean": 70.48,
+      "range": [
+       70.04,
+       70.91
+      ]
+     },
+     "saved_per_100": {
+      "mean": 16.33,
+      "range": [
+       16.2,
+       16.46
+      ]
+     },
+     "urgent_saved_per_100_urgent_bills": {
+      "mean": 12.09,
+      "range": [
+       11.89,
+       12.3
+      ]
+     },
+     "others_saved_per_100_other_bills": {
+      "mean": 22.67,
+      "range": [
+       22.33,
+       22.99
+      ]
+     },
+     "pools_ever_paid_late_%": {
+      "mean": 1.0,
+      "range": [
+       0.5,
+       1.5
+      ]
+     },
+     "RM_to_parts_of_unfinished_bills_per_100_bills": {
+      "mean": 0.0,
+      "range": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "with_the_first_part": {
+     "urgent_whole_yes_in_2_days_%": {
+      "mean": 21.32,
+      "range": [
+       20.97,
+       21.66
+      ]
+     },
+     "urgent_first_part_safe_in_2_days_%": {
+      "mean": 95.03,
+      "range": [
+       94.82,
+       95.24
+      ]
+     },
+     "urgent_first_part_safe_in_14_days_%": {
+      "mean": 99.7,
+      "range": [
+       99.66,
+       99.74
+      ]
+     },
+     "urgent_whole_yes_in_14_days_%": {
+      "mean": 43.87,
+      "range": [
+       43.49,
+       44.27
+      ]
+     },
+     "others_yes_in_2_days_%": {
+      "mean": 46.12,
+      "range": [
+       45.6,
+       46.65
+      ]
+     },
+     "others_yes_in_14_days_%": {
+      "mean": 68.15,
+      "range": [
+       67.72,
+       68.58
+      ]
+     },
+     "saved_per_100": {
+      "mean": 15.27,
+      "range": [
+       15.13,
+       15.4
+      ]
+     },
+     "urgent_saved_per_100_urgent_bills": {
+      "mean": 11.49,
+      "range": [
+       11.29,
+       11.7
+      ]
+     },
+     "others_saved_per_100_other_bills": {
+      "mean": 20.9,
+      "range": [
+       20.56,
+       21.21
+      ]
+     },
+     "pools_ever_paid_late_%": {
+      "mean": 0.5,
+      "range": [
+       0.2,
+       0.9
+      ]
+     },
+     "RM_to_parts_of_unfinished_bills_per_100_bills": {
+      "mean": 156.4,
+      "range": [
+       151.18,
+       161.8
+      ]
+     }
+    },
+    "difference": {
+     "urgent_whole_yes_in_2_days_%": {
+      "mean": 0.03,
+      "range": [
+       -0.18,
+       0.23
+      ]
+     },
+     "urgent_first_part_safe_in_2_days_%": {
+      "mean": 36.98,
+      "range": [
+       36.63,
+       37.35
+      ]
+     },
+     "urgent_first_part_safe_in_14_days_%": {
+      "mean": 9.3,
+      "range": [
+       9.08,
+       9.52
+      ]
+     },
+     "urgent_whole_yes_in_14_days_%": {
+      "mean": -0.6,
+      "range": [
+       -0.74,
+       -0.46
+      ]
+     },
+     "others_yes_in_2_days_%": {
+      "mean": -2.34,
+      "range": [
+       -2.7,
+       -1.99
+      ]
+     },
+     "others_yes_in_14_days_%": {
+      "mean": -2.33,
+      "range": [
+       -2.54,
+       -2.13
+      ]
+     },
+     "saved_per_100": {
+      "mean": -1.07,
+      "range": [
+       -1.14,
+       -1.0
+      ]
+     },
+     "urgent_saved_per_100_urgent_bills": {
+      "mean": -0.6,
+      "range": [
+       -0.72,
+       -0.48
+      ]
+     },
+     "others_saved_per_100_other_bills": {
+      "mean": -1.76,
+      "range": [
+       -1.92,
+       -1.61
+      ]
+     },
+     "pools_ever_paid_late_%": {
+      "mean": -0.5,
+      "range": [
+       -1.1,
+       0.1
+      ]
+     },
+     "RM_to_parts_of_unfinished_bills_per_100_bills": {
+      "mean": 156.4,
+      "range": [
+       151.18,
+       161.8
+      ]
+     }
+    },
+    "pools_that_ever_paid_late": {
+     "today": {
+      "pools": 10,
+      "of": 1000,
+      "share_%": 1.0,
+      "95%_interval": [
+       0.5,
+       1.8
+      ]
+     },
+     "with_the_first_part": {
+      "pools": 5,
+      "of": 1000,
+      "share_%": 0.5,
+      "95%_interval": [
+       0.2,
+       1.2
+      ]
+     }
+    },
+    "saved_bills": {
+     "urgent": {
+      "today": 5794,
+      "with_the_first_part": 5506,
+      "difference": -288,
+      "range": [
+       -343,
+       -230
+      ]
+     },
+     "others": {
+      "today": 7273,
+      "with_the_first_part": 6707,
+      "difference": -566,
+      "range": [
+       -618,
+       -515
+      ]
+     }
+    }
+   }
+  }
+ },
+ "gift_test": {
+  "gifts": "two of RM 20 a day",
+  "markets": 100,
+  "definition": "a gift that frees another clinic",
+  "share_of_gifts_that_followed_a_suggestion": 0.064,
+  "table": [
+   {
+    "place": "No extra gifts",
+    "clinic has a yes in 2 days": 0.3344,
+    "saved per 100 bills": 16.3875,
+    "promises broken %": 0.0,
+    "pools with a broken promise %": 0.0
+   },
+   {
+    "place": "Random open bill",
+    "clinic has a yes in 2 days": 0.4122,
+    "saved per 100 bills": 26.15,
+    "promises broken %": 0.0196,
+    "pools with a broken promise %": 1.0
+   },
+   {
+    "place": "Emptiest bill",
+    "clinic has a yes in 2 days": 0.3999,
+    "saved per 100 bills": 22.3,
+    "promises broken %": 0.0,
+    "pools with a broken promise %": 0.0
+   },
+   {
+    "place": "Nearest to full (simple rule)",
+    "clinic has a yes in 2 days": 0.4515,
+    "saved per 100 bills": 27.8625,
+    "promises broken %": 0.0,
+    "pools with a broken promise %": 0.0
+   },
+   {
+    "place": "Nearest to full, still waiting",
+    "clinic has a yes in 2 days": 0.3565,
+    "saved per 100 bills": 29.875,
+    "promises broken %": 0.0808,
+    "pools with a broken promise %": 3.0
+   },
+   {
+    "place": "Ours: smallest gift that frees a clinic",
+    "clinic has a yes in 2 days": 0.4681,
+    "saved per 100 bills": 27.95,
+    "promises broken %": 0.0367,
+    "pools with a broken promise %": 2.0
+   },
+   {
+    "place": "Straight into the pool (reference)",
+    "clinic has a yes in 2 days": 0.5884,
+    "saved per 100 bills": 37.6875,
+    "promises broken %": 0.0,
+    "pools with a broken promise %": 0.0
+   }
+  ],
+  "gain": {
+   "yes_2d_points": {
+    "Nearest to full (simple rule)": {
+     "mean": 1.66,
+     "range": [
+      1.06,
+      2.27
+     ],
+     "single_markets": [
+      -5.1,
+      7.5
+     ]
+    },
+    "Nearest to full, still waiting": {
+     "mean": 11.16,
+     "range": [
+      10.25,
+      12.03
+     ],
+     "single_markets": [
+      1.2,
+      20.0
+     ]
+    },
+    "Random open bill": {
+     "mean": 5.59,
+     "range": [
+      4.75,
+      6.42
+     ],
+     "single_markets": [
+      -2.6,
+      15.0
+     ]
+    },
+    "Emptiest bill": {
+     "mean": 6.83,
+     "range": [
+      5.85,
+      7.8
+     ],
+     "single_markets": [
+      -2.5,
+      18.7
+     ]
+    },
+    "Straight into the pool (reference)": {
+     "mean": -12.03,
+     "range": [
+      -12.95,
+      -11.16
+     ],
+     "single_markets": [
+      -21.3,
+      -3.8
+     ]
+    }
+   },
+   "saved_per_100": {
+    "Nearest to full (simple rule)": {
+     "mean": 0.09,
+     "range": [
+      -0.07,
+      0.23
+     ],
+     "single_markets": [
+      -1.3,
+      1.3
+     ]
+    },
+    "Nearest to full, still waiting": {
+     "mean": -1.92,
+     "range": [
+      -2.29,
+      -1.57
+     ],
+     "single_markets": [
+      -5.0,
+      1.3
+     ]
+    },
+    "Random open bill": {
+     "mean": 1.8,
+     "range": [
+      1.45,
+      2.16
+     ],
+     "single_markets": [
+      -1.2,
+      6.2
+     ]
+    },
+    "Emptiest bill": {
+     "mean": 5.65,
+     "range": [
+      5.26,
+      6.05
+     ],
+     "single_markets": [
+      2.4,
+      10.0
+     ]
+    },
+    "Straight into the pool (reference)": {
+     "mean": -9.74,
+     "range": [
+      -10.01,
+      -9.46
+     ],
+     "single_markets": [
+      -12.5,
+      -7.5
+     ]
+    }
+   }
+  },
+  "other_amounts": {
+   "one of RM 50": {
+    "mean": 3.8,
+    "range": [
+     2.9,
+     4.72
+    ],
+    "single_markets": [
+     -3.8,
+     8.8
+    ]
+   },
+   "two of RM 10": {
+    "mean": 0.65,
+    "range": [
+     0.05,
+     1.23
+    ],
+    "single_markets": [
+     -3.2,
+     5.0
+    ]
+   }
+  }
+ },
+ "gift_rule": true,
+ "gift_often": {
+  "states": 14096,
+  "open_bills": 120190,
+  "mornings_with_a_bill_waiting": 0.9873,
+  "share_of_open_bills": 0.0521,
+  "range": [
+   0.0497,
+   0.0548
+  ],
+  "share_of_promised_bills": 0.176,
+  "mornings_with_such_a_gift": 0.2598,
+  "of_mornings_with_a_bill_waiting": 0.2631,
+  "share_of_waiting_bills": 0.0,
+  "RM20_or_less": {
+   "share_of_open_bills": 0.025,
+   "range": [
+    0.0235,
+    0.0266
+   ],
+   "share_of_promised_bills": 0.0843,
+   "mornings_with_such_a_gift": 0.1201,
+   "of_mornings_with_a_bill_waiting": 0.1216
+  },
+  "RM50_or_less": {
+   "share_of_open_bills": 0.0521,
+   "range": [
+    0.0497,
+    0.0548
+   ],
+   "share_of_promised_bills": 0.176,
+   "mornings_with_such_a_gift": 0.2598,
+   "of_mornings_with_a_bill_waiting": 0.2631
+  },
+  "smallest_on_offer_that_morning": {
+   "RM5": 0.035,
+   "RM10": 0.0284,
+   "RM15": 0.0304,
+   "RM20": 0.0262,
+   "RM25": 0.0274,
+   "RM30": 0.0215,
+   "RM40": 0.0448,
+   "RM50": 0.046
+  }
+ },
+ "break_even": {
+  "pilot": {
+   "extra_giving_%": 2.8,
+   "range": [
+    2.2,
+    3.4
+   ],
+   "saved_per_100_deadline": 16.19,
+   "saved_per_100_by_extra": {
+    "0%": 15.12,
+    "4%": 16.65,
+    "8%": 17.96,
+    "12%": 19.46
+   }
+  },
+  "large": {
+   "extra_giving_%": 7.7,
+   "range": [
+    7.1,
+    8.4
+   ],
+   "saved_per_100_deadline": 15.78,
+   "saved_per_100_by_extra": {
+    "0%": 12.66,
+    "4%": 14.36,
+    "8%": 15.88,
+    "12%": 17.38
+   }
+  }
+ },
+ "stress": [
+  {
+   "case": "Normal",
+   "saved (crowd alone would fail)": 175.6,
+   "saved per 100 bills": 14.633,
+   "long-wait animals saved": 53.1,
+   "clinic has a yes in 2 days": 0.361,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0,
+   "largest RM short": 0.0,
+   "saved: deadline rule": 189.3,
+   "saved per 100: deadline rule": 15.775
+  },
+  {
+   "case": "Giving 20% below forecast, from the first day",
+   "saved (crowd alone would fail)": 175.2,
+   "saved per 100 bills": 14.6,
+   "long-wait animals saved": 54.3,
+   "clinic has a yes in 2 days": 0.294,
+   "promises broken %": 0.021,
+   "pools with a broken promise %": 10.0,
+   "largest RM short": 60.0,
+   "saved: deadline rule": 195.1,
+   "saved per 100: deadline rule": 16.258
+  },
+  {
+   "case": "Giving 40% below forecast, from the first day",
+   "saved (crowd alone would fail)": 160.2,
+   "saved per 100 bills": 13.35,
+   "long-wait animals saved": 47.8,
+   "clinic has a yes in 2 days": 0.202,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0,
+   "largest RM short": 0.0,
+   "saved: deadline rule": 198.8,
+   "saved per 100: deadline rule": 16.567
+  },
+  {
+   "case": "Giving falls by 40% on day 60",
+   "saved (crowd alone would fail)": 173.3,
+   "saved per 100 bills": 14.442,
+   "long-wait animals saved": 54.8,
+   "clinic has a yes in 2 days": 0.297,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0,
+   "largest RM short": 0.0,
+   "saved: deadline rule": 193.3,
+   "saved per 100: deadline rule": 16.108
+  },
+  {
+   "case": "Guarantee cuts later gifts by 15%",
+   "saved (crowd alone would fail)": 151.9,
+   "saved per 100 bills": 12.658,
+   "long-wait animals saved": 47.4,
+   "clinic has a yes in 2 days": 0.328,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0,
+   "largest RM short": 0.0,
+   "saved: deadline rule": 189.3,
+   "saved per 100: deadline rule": 15.775
+  },
+  {
+   "case": "Guarantee cuts later gifts by 30%",
+   "saved (crowd alone would fail)": 125.2,
+   "saved per 100 bills": 10.433,
+   "long-wait animals saved": 40.1,
+   "clinic has a yes in 2 days": 0.281,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0,
+   "largest RM short": 0.0,
+   "saved: deadline rule": 189.3,
+   "saved per 100: deadline rule": 15.775
+  },
+  {
+   "case": "No extra weight for long waits",
+   "saved (crowd alone would fail)": 179.1,
+   "saved per 100 bills": 14.925,
+   "long-wait animals saved": 46.1,
+   "clinic has a yes in 2 days": 0.374,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0,
+   "largest RM short": 0.0,
+   "saved: deadline rule": 189.3,
+   "saved per 100: deadline rule": 15.775
+  },
+  {
+   "case": "No last-day step",
+   "saved (crowd alone would fail)": 172.9,
+   "saved per 100 bills": 14.408,
+   "long-wait animals saved": 54.2,
+   "clinic has a yes in 2 days": 0.367,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0,
+   "largest RM short": 0.0,
+   "saved: deadline rule": 189.3,
+   "saved per 100: deadline rule": 15.775
+  }
+ ],
+ "stress_pilot": [
+  {
+   "case": "Normal",
+   "saved (crowd alone would fail)": 13.11,
+   "saved per 100 bills": 16.388,
+   "long-wait animals saved": 3.17,
+   "clinic has a yes in 2 days": 0.318,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0,
+   "largest RM short": 0.0,
+   "saved: deadline rule": 12.95,
+   "saved per 100: deadline rule": 16.188
+  },
+  {
+   "case": "Giving 20% below forecast, from the first day",
+   "saved (crowd alone would fail)": 13.16,
+   "saved per 100 bills": 16.45,
+   "long-wait animals saved": 3.58,
+   "clinic has a yes in 2 days": 0.267,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0,
+   "largest RM short": 0.0,
+   "saved: deadline rule": 12.72,
+   "saved per 100: deadline rule": 15.9
+  },
+  {
+   "case": "Giving 40% below forecast, from the first day",
+   "saved (crowd alone would fail)": 12.85,
+   "saved per 100 bills": 16.062,
+   "long-wait animals saved": 3.4,
+   "clinic has a yes in 2 days": 0.205,
+   "promises broken %": 0.146,
+   "pools with a broken promise %": 3.0,
+   "largest RM short": 35.0,
+   "saved: deadline rule": 12.76,
+   "saved per 100: deadline rule": 15.95
+  },
+  {
+   "case": "Giving falls by 40% on day 60",
+   "saved (crowd alone would fail)": 12.77,
+   "saved per 100 bills": 15.962,
+   "long-wait animals saved": 3.26,
+   "clinic has a yes in 2 days": 0.264,
+   "promises broken %": 0.089,
+   "pools with a broken promise %": 3.0,
+   "largest RM short": 30.0,
+   "saved: deadline rule": 12.79,
+   "saved per 100: deadline rule": 15.988
+  },
+  {
+   "case": "Guarantee cuts later gifts by 15%",
+   "saved (crowd alone would fail)": 12.1,
+   "saved per 100 bills": 15.125,
+   "long-wait animals saved": 3.11,
+   "clinic has a yes in 2 days": 0.313,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0,
+   "largest RM short": 0.0,
+   "saved: deadline rule": 12.95,
+   "saved per 100: deadline rule": 16.188
+  },
+  {
+   "case": "Guarantee cuts later gifts by 30%",
+   "saved (crowd alone would fail)": 10.96,
+   "saved per 100 bills": 13.7,
+   "long-wait animals saved": 2.8,
+   "clinic has a yes in 2 days": 0.289,
+   "promises broken %": 0.027,
+   "pools with a broken promise %": 1.0,
+   "largest RM short": 41.5,
+   "saved: deadline rule": 12.95,
+   "saved per 100: deadline rule": 16.188
+  },
+  {
+   "case": "No extra weight for long waits",
+   "saved (crowd alone would fail)": 13.05,
+   "saved per 100 bills": 16.312,
+   "long-wait animals saved": 3.06,
+   "clinic has a yes in 2 days": 0.319,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0,
+   "largest RM short": 0.0,
+   "saved: deadline rule": 12.95,
+   "saved per 100: deadline rule": 16.188
+  },
+  {
+   "case": "No last-day step",
+   "saved (crowd alone would fail)": 12.79,
+   "saved per 100 bills": 15.988,
+   "long-wait animals saved": 3.35,
+   "clinic has a yes in 2 days": 0.326,
+   "promises broken %": 0.0,
+   "pools with a broken promise %": 0.0,
+   "largest RM short": 0.0,
+   "saved: deadline rule": 12.95,
+   "saved per 100: deadline rule": 16.188
+  }
+ ],
+ "clinic_terms": {
+  "markets": 4000,
+  "bills_per_market": 80,
+  "seeds": "25000 to 25999 and 61000 to 63999",
+  "deposit_%": 30,
+  "rest_paid": "on the due date, up to the confirmed amount",
+  "in_the_app_today": false,
+  "rules": {
+   "ours": "Cukup (used)",
+   "holds_every_ringgit": "Full reserve, with last-day step"
+  },
+  "change_to_the_rule": "A deposit the pool has lent counts as money gone from the day of the yes until that bill's due date, less what gifts to that bill have already paid back.",
+  "guesses": {
+   "promised_animals_that_die_%": 3,
+   "surgery_and_illness_bills_that_grow_%": 20,
+   "they_grow_by_%": 25
+  },
+  "cases": {
+   "no_deposit": {
+    "case": "(a) No deposit, as today",
+    "ours": {
+     "yes_in_2_days_%": {
+      "mean": 32.36,
+      "range": [
+       32.21,
+       32.52
+      ]
+     },
+     "saved_per_100_bills": {
+      "mean": 16.28,
+      "range": [
+       16.22,
+       16.35
+      ]
+     },
+     "pools_late_on_a_due_date": {
+      "share_%": 0.8,
+      "pools": 32,
+      "95%_interval": [
+       0.5,
+       1.1
+      ]
+     },
+     "pools_that_could_not_pay_a_deposit_that_day": {
+      "share_%": 0.0,
+      "pools": 0,
+      "95%_interval": [
+       0.0,
+       0.1
+      ]
+     },
+     "pools_ever_late_either_way": {
+      "share_%": 0.8,
+      "pools": 32,
+      "95%_interval": [
+       0.5,
+       1.1
+      ]
+     },
+     "largest_shortfall_RM": 70,
+     "against_no_deposit": {
+      "yes_in_2_days_points": {
+       "mean": 0.0,
+       "range": [
+        0.0,
+        0.0
+       ]
+      },
+      "saved_per_100_bills": {
+       "mean": 0.0,
+       "range": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    "holds_every_ringgit": {
+     "yes_in_2_days_%": {
+      "mean": 24.56,
+      "range": [
+       24.42,
+       24.69
+      ]
+     },
+     "saved_per_100_bills": {
+      "mean": 16.57,
+      "range": [
+       16.5,
+       16.64
+      ]
+     },
+     "pools_late_on_a_due_date": {
+      "share_%": 0.0,
+      "pools": 0,
+      "95%_interval": [
+       0.0,
+       0.1
+      ]
+     },
+     "pools_that_could_not_pay_a_deposit_that_day": {
+      "share_%": 0.0,
+      "pools": 0,
+      "95%_interval": [
+       0.0,
+       0.1
+      ]
+     },
+     "pools_ever_late_either_way": {
+      "share_%": 0.0,
+      "pools": 0,
+      "95%_interval": [
+       0.0,
+       0.1
+      ]
+     },
+     "largest_shortfall_RM": 0,
+     "against_no_deposit": {
+      "yes_in_2_days_points": {
+       "mean": 0.0,
+       "range": [
+        0.0,
+        0.0
+       ]
+      },
+      "saved_per_100_bills": {
+       "mean": 0.0,
+       "range": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   },
+   "deposit_rule_unchanged": {
+    "case": "(b) 30% deposit, promise rule unchanged",
+    "ours": {
+     "yes_in_2_days_%": {
+      "mean": 32.38,
+      "range": [
+       32.23,
+       32.54
+      ]
+     },
+     "saved_per_100_bills": {
+      "mean": 16.26,
+      "range": [
+       16.19,
+       16.33
+      ]
+     },
+     "pools_late_on_a_due_date": {
+      "share_%": 2.97,
+      "pools": 119,
+      "95%_interval": [
+       2.5,
+       3.5
+      ]
+     },
+     "pools_that_could_not_pay_a_deposit_that_day": {
+      "share_%": 10.88,
+      "pools": 435,
+      "95%_interval": [
+       9.9,
+       11.9
+      ]
+     },
+     "pools_ever_late_either_way": {
+      "share_%": 13.15,
+      "pools": 526,
+      "95%_interval": [
+       12.1,
+       14.2
+      ]
+     },
+     "largest_shortfall_RM": 82,
+     "against_no_deposit": {
+      "yes_in_2_days_points": {
+       "mean": 0.02,
+       "range": [
+        0.01,
+        0.03
+       ]
+      },
+      "saved_per_100_bills": {
+       "mean": -0.02,
+       "range": [
+        -0.03,
+        -0.02
+       ]
+      }
+     }
+    },
+    "holds_every_ringgit": {
+     "yes_in_2_days_%": {
+      "mean": 24.56,
+      "range": [
+       24.43,
+       24.69
+      ]
+     },
+     "saved_per_100_bills": {
+      "mean": 16.54,
+      "range": [
+       16.48,
+       16.61
+      ]
+     },
+     "pools_late_on_a_due_date": {
+      "share_%": 1.9,
+      "pools": 76,
+      "95%_interval": [
+       1.5,
+       2.4
+      ]
+     },
+     "pools_that_could_not_pay_a_deposit_that_day": {
+      "share_%": 4.1,
+      "pools": 164,
+      "95%_interval": [
+       3.5,
+       4.8
+      ]
+     },
+     "pools_ever_late_either_way": {
+      "share_%": 5.9,
+      "pools": 236,
+      "95%_interval": [
+       5.2,
+       6.7
+      ]
+     },
+     "largest_shortfall_RM": 52,
+     "against_no_deposit": {
+      "yes_in_2_days_points": {
+       "mean": 0.0,
+       "range": [
+        -0.0,
+        0.01
+       ]
+      },
+      "saved_per_100_bills": {
+       "mean": -0.03,
+       "range": [
+        -0.03,
+        -0.02
+       ]
+      }
+     }
+    }
+   },
+   "deposit_rule_counts_the_loan": {
+    "case": "(c) 30% deposit, the rule counts the loan",
+    "ours": {
+     "yes_in_2_days_%": {
+      "mean": 32.21,
+      "range": [
+       32.06,
+       32.37
+      ]
+     },
+     "saved_per_100_bills": {
+      "mean": 16.29,
+      "range": [
+       16.22,
+       16.36
+      ]
+     },
+     "pools_late_on_a_due_date": {
+      "share_%": 0.85,
+      "pools": 34,
+      "95%_interval": [
+       0.6,
+       1.2
+      ]
+     },
+     "pools_that_could_not_pay_a_deposit_that_day": {
+      "share_%": 0.0,
+      "pools": 0,
+      "95%_interval": [
+       0.0,
+       0.1
+      ]
+     },
+     "pools_ever_late_either_way": {
+      "share_%": 0.85,
+      "pools": 34,
+      "95%_interval": [
+       0.6,
+       1.2
+      ]
+     },
+     "largest_shortfall_RM": 70,
+     "against_no_deposit": {
+      "yes_in_2_days_points": {
+       "mean": -0.15,
+       "range": [
+        -0.18,
+        -0.12
+       ]
+      },
+      "saved_per_100_bills": {
+       "mean": 0.01,
+       "range": [
+        -0.0,
+        0.02
+       ]
+      }
+     }
+    },
+    "holds_every_ringgit": {
+     "yes_in_2_days_%": {
+      "mean": 24.53,
+      "range": [
+       24.39,
+       24.66
+      ]
+     },
+     "saved_per_100_bills": {
+      "mean": 16.57,
+      "range": [
+       16.5,
+       16.64
+      ]
+     },
+     "pools_late_on_a_due_date": {
+      "share_%": 0.0,
+      "pools": 0,
+      "95%_interval": [
+       0.0,
+       0.1
+      ]
+     },
+     "pools_that_could_not_pay_a_deposit_that_day": {
+      "share_%": 0.0,
+      "pools": 0,
+      "95%_interval": [
+       0.0,
+       0.1
+      ]
+     },
+     "pools_ever_late_either_way": {
+      "share_%": 0.0,
+      "pools": 0,
+      "95%_interval": [
+       0.0,
+       0.1
+      ]
+     },
+     "largest_shortfall_RM": 0,
+     "against_no_deposit": {
+      "yes_in_2_days_points": {
+       "mean": -0.03,
+       "range": [
+        -0.05,
+        -0.02
+       ]
+      },
+      "saved_per_100_bills": {
+       "mean": 0.0,
+       "range": [
+        -0.0,
+        0.01
+       ]
+      }
+     }
+    }
+   },
+   "animals_die": {
+    "case": "(d) like (c), and 3% of promised animals die",
+    "ours": {
+     "yes_in_2_days_%": {
+      "mean": 31.81,
+      "range": [
+       31.66,
+       31.97
+      ]
+     },
+     "saved_per_100_bills": {
+      "mean": 15.93,
+      "range": [
+       15.86,
+       16.0
+      ]
+     },
+     "pools_late_on_a_due_date": {
+      "share_%": 2.0,
+      "pools": 80,
+      "95%_interval": [
+       1.6,
+       2.5
+      ]
+     },
+     "pools_that_could_not_pay_a_deposit_that_day": {
+      "share_%": 0.0,
+      "pools": 0,
+      "95%_interval": [
+       0.0,
+       0.1
+      ]
+     },
+     "pools_ever_late_either_way": {
+      "share_%": 2.0,
+      "pools": 80,
+      "95%_interval": [
+       1.6,
+       2.5
+      ]
+     },
+     "largest_shortfall_RM": 120,
+     "against_no_deposit": {
+      "yes_in_2_days_points": {
+       "mean": -0.55,
+       "range": [
+        -0.61,
+        -0.49
+       ]
+      },
+      "saved_per_100_bills": {
+       "mean": -0.35,
+       "range": [
+        -0.38,
+        -0.33
+       ]
+      }
+     }
+    },
+    "holds_every_ringgit": {
+     "yes_in_2_days_%": {
+      "mean": 24.37,
+      "range": [
+       24.24,
+       24.51
+      ]
+     },
+     "saved_per_100_bills": {
+      "mean": 16.3,
+      "range": [
+       16.23,
+       16.37
+      ]
+     },
+     "pools_late_on_a_due_date": {
+      "share_%": 0.0,
+      "pools": 0,
+      "95%_interval": [
+       0.0,
+       0.1
+      ]
+     },
+     "pools_that_could_not_pay_a_deposit_that_day": {
+      "share_%": 0.0,
+      "pools": 0,
+      "95%_interval": [
+       0.0,
+       0.1
+      ]
+     },
+     "pools_ever_late_either_way": {
+      "share_%": 0.0,
+      "pools": 0,
+      "95%_interval": [
+       0.0,
+       0.1
+      ]
+     },
+     "largest_shortfall_RM": 0,
+     "against_no_deposit": {
+      "yes_in_2_days_points": {
+       "mean": -0.19,
+       "range": [
+        -0.22,
+        -0.15
+       ]
+      },
+      "saved_per_100_bills": {
+       "mean": -0.27,
+       "range": [
+        -0.29,
+        -0.25
+       ]
+      }
+     }
+    }
+   },
+   "bills_grow": {
+    "case": "(e) like (c), and 20% of surgery and illness bills grow by 25%",
+    "ours": {
+     "yes_in_2_days_%": {
+      "mean": 32.21,
+      "range": [
+       32.06,
+       32.37
+      ]
+     },
+     "saved_per_100_bills": {
+      "mean": 16.29,
+      "range": [
+       16.22,
+       16.36
+      ]
+     },
+     "pools_late_on_a_due_date": {
+      "share_%": 0.85,
+      "pools": 34,
+      "95%_interval": [
+       0.6,
+       1.2
+      ]
+     },
+     "pools_that_could_not_pay_a_deposit_that_day": {
+      "share_%": 0.0,
+      "pools": 0,
+      "95%_interval": [
+       0.0,
+       0.1
+      ]
+     },
+     "pools_ever_late_either_way": {
+      "share_%": 0.85,
+      "pools": 34,
+      "95%_interval": [
+       0.6,
+       1.2
+      ]
+     },
+     "largest_shortfall_RM": 70,
+     "against_no_deposit": {
+      "yes_in_2_days_points": {
+       "mean": -0.15,
+       "range": [
+        -0.18,
+        -0.12
+       ]
+      },
+      "saved_per_100_bills": {
+       "mean": 0.01,
+       "range": [
+        -0.0,
+        0.02
+       ]
+      }
+     }
+    },
+    "holds_every_ringgit": {
+     "yes_in_2_days_%": {
+      "mean": 24.53,
+      "range": [
+       24.39,
+       24.66
+      ]
+     },
+     "saved_per_100_bills": {
+      "mean": 16.57,
+      "range": [
+       16.5,
+       16.64
+      ]
+     },
+     "pools_late_on_a_due_date": {
+      "share_%": 0.0,
+      "pools": 0,
+      "95%_interval": [
+       0.0,
+       0.1
+      ]
+     },
+     "pools_that_could_not_pay_a_deposit_that_day": {
+      "share_%": 0.0,
+      "pools": 0,
+      "95%_interval": [
+       0.0,
+       0.1
+      ]
+     },
+     "pools_ever_late_either_way": {
+      "share_%": 0.0,
+      "pools": 0,
+      "95%_interval": [
+       0.0,
+       0.1
+      ]
+     },
+     "largest_shortfall_RM": 0,
+     "against_no_deposit": {
+      "yes_in_2_days_points": {
+       "mean": -0.03,
+       "range": [
+        -0.05,
+        -0.02
+       ]
+      },
+      "saved_per_100_bills": {
+       "mean": 0.0,
+       "range": [
+        -0.0,
+        0.01
+       ]
+      }
+     }
+    }
+   },
+   "animals_die_no_deposit": {
+    "case": "(d) without a deposit, as the app works today",
+    "ours": {
+     "yes_in_2_days_%": {
+      "mean": 31.97,
+      "range": [
+       31.82,
+       32.13
+      ]
+     },
+     "saved_per_100_bills": {
+      "mean": 15.91,
+      "range": [
+       15.85,
+       15.98
+      ]
+     },
+     "pools_late_on_a_due_date": {
+      "share_%": 2.12,
+      "pools": 85,
+      "95%_interval": [
+       1.7,
+       2.6
+      ]
+     },
+     "pools_that_could_not_pay_a_deposit_that_day": {
+      "share_%": 0.0,
+      "pools": 0,
+      "95%_interval": [
+       0.0,
+       0.1
+      ]
+     },
+     "pools_ever_late_either_way": {
+      "share_%": 2.12,
+      "pools": 85,
+      "95%_interval": [
+       1.7,
+       2.6
+      ]
+     },
+     "largest_shortfall_RM": 120,
+     "against_no_deposit": {
+      "yes_in_2_days_points": {
+       "mean": -0.4,
+       "range": [
+        -0.45,
+        -0.34
+       ]
+      },
+      "saved_per_100_bills": {
+       "mean": -0.37,
+       "range": [
+        -0.39,
+        -0.35
+       ]
+      }
+     }
+    },
+    "holds_every_ringgit": {
+     "yes_in_2_days_%": {
+      "mean": 24.41,
+      "range": [
+       24.28,
+       24.54
+      ]
+     },
+     "saved_per_100_bills": {
+      "mean": 16.29,
+      "range": [
+       16.22,
+       16.36
+      ]
+     },
+     "pools_late_on_a_due_date": {
+      "share_%": 0.0,
+      "pools": 0,
+      "95%_interval": [
+       0.0,
+       0.1
+      ]
+     },
+     "pools_that_could_not_pay_a_deposit_that_day": {
+      "share_%": 0.0,
+      "pools": 0,
+      "95%_interval": [
+       0.0,
+       0.1
+      ]
+     },
+     "pools_ever_late_either_way": {
+      "share_%": 0.0,
+      "pools": 0,
+      "95%_interval": [
+       0.0,
+       0.1
+      ]
+     },
+     "largest_shortfall_RM": 0,
+     "against_no_deposit": {
+      "yes_in_2_days_points": {
+       "mean": -0.15,
+       "range": [
+        -0.18,
+        -0.11
+       ]
+      },
+      "saved_per_100_bills": {
+       "mean": -0.27,
+       "range": [
+        -0.29,
+        -0.26
+       ]
+      }
+     }
+    }
+   }
+  },
+  "loans": {
+   "ours": {
+    "yeses_that_needed_a_loan_%": 35.6,
+    "average_loan_RM": 47,
+    "average_RM_the_rule_keeps_ready_for_those_bills": 160,
+    "separate_pot_RM": {
+     "enough_in_half_of_pools": 112,
+     "enough_in_95%_of_pools": 168,
+     "most": 254
+    }
+   },
+   "holds_every_ringgit": {
+    "yeses_that_needed_a_loan_%": 25.9,
+    "average_loan_RM": 42,
+    "average_RM_the_rule_keeps_ready_for_those_bills": 173,
+    "separate_pot_RM": {
+     "enough_in_half_of_pools": 87,
+     "enough_in_95%_of_pools": 126,
+     "most": 195
+    }
+   }
+  },
+  "bills_that_grow": {
+   "ours": {
+    "grown_bills_per_100": 5.9,
+    "RM_unpaid_per_100_bills": 751,
+    "range": [
+     740,
+     760
+    ],
+    "RM_unpaid_per_grown_bill": 128,
+    "RM_strangers_could_cover_at_most_per_100_bills": 492
+   },
+   "holds_every_ringgit": {
+    "grown_bills_per_100": 5.9,
+    "RM_unpaid_per_100_bills": 753,
+    "range": [
+     743,
+     763
+    ],
+    "RM_unpaid_per_grown_bill": 128,
+    "RM_strangers_could_cover_at_most_per_100_bills": 492
+   },
+   "who_pays_it": "the rescuer, or the clinic if the rescuer cannot"
+  },
+  "animals_that_died_per_100_bills": {
+   "ours": 1.5,
+   "holds_every_ringgit": 1.5
+  }
+ },
+ "price": [
+  {
+   "line": "honest",
+   "price check": 0.02,
+   "one limit for all": 0.02
+  },
+  {
+   "line": "padded x1.5",
+   "price check": 0.19,
+   "one limit for all": 0.064
+  },
+  {
+   "line": "padded x2",
+   "price check": 0.564,
+   "one limit for all": 0.081
+  },
+  {
+   "line": "padded x3",
+   "price check": 0.898,
+   "one limit for all": 0.085
+  },
+  {
+   "line": "padded x4",
+   "price check": 0.968,
+   "one limit for all": 0.089
+  }
+ ],
+ "guard": [
+  {
+   "mark": "all people",
+   "n": 8400,
+   "simple rule": 0.003,
+   "guard": 0.002,
+   "limit: speed_cv": 0.0,
+   "limit: gap_cv": 0.001,
+   "limit: speed": 0.001,
+   "limit: same_net": 0.001,
+   "guard, kind never seen": null
+  },
+  {
+   "mark": "usual",
+   "n": 6245,
+   "simple rule": 0.0,
+   "guard": 0.0,
+   "limit: speed_cv": 0.0,
+   "limit: gap_cv": 0.0,
+   "limit: speed": 0.0,
+   "limit: same_net": 0.0,
+   "guard, kind never seen": null
+  },
+  {
+   "mark": "one quick stroke",
+   "n": 638,
+   "simple rule": 0.017,
+   "guard": 0.0,
+   "limit: speed_cv": 0.0,
+   "limit: gap_cv": 0.003,
+   "limit: speed": 0.014,
+   "limit: same_net": 0.0,
+   "guard, kind never seen": null
+  },
+  {
+   "mark": "slow or shaky",
+   "n": 672,
+   "simple rule": 0.004,
+   "guard": 0.016,
+   "limit: speed_cv": 0.004,
+   "limit: gap_cv": 0.0,
+   "limit: speed": 0.0,
+   "limit: same_net": 0.0,
+   "guard, kind never seen": null
+  },
+  {
+   "mark": "shared Wi-Fi",
+   "n": 845,
+   "simple rule": 0.012,
+   "guard": 0.001,
+   "limit: speed_cv": 0.0,
+   "limit: gap_cv": 0.001,
+   "limit: speed": 0.0,
+   "limit: same_net": 0.011,
+   "guard, kind never seen": null
+  },
+  {
+   "mark": "instant dump",
+   "n": 512,
+   "simple rule": 0.996,
+   "guard": 0.963,
+   "limit: speed_cv": 0.451,
+   "limit: gap_cv": 0.045,
+   "limit: speed": 0.994,
+   "limit: same_net": 0.0,
+   "guard, kind never seen": 0.689
+  },
+  {
+   "mark": "straight lines, constant speed",
+   "n": 512,
+   "simple rule": 1.0,
+   "guard": 0.998,
+   "limit: speed_cv": 1.0,
+   "limit: gap_cv": 0.104,
+   "limit: speed": 0.047,
+   "limit: same_net": 0.0,
+   "guard, kind never seen": 0.004
+  },
+  {
+   "mark": "smooth curves, constant speed",
+   "n": 512,
+   "simple rule": 1.0,
+   "guard": 1.0,
+   "limit: speed_cv": 1.0,
+   "limit: gap_cv": 0.105,
+   "limit: speed": 0.096,
+   "limit: same_net": 0.0,
+   "guard, kind never seen": 0.113
+  },
+  {
+   "mark": "smooth curves, faked wobble",
+   "n": 512,
+   "simple rule": 0.342,
+   "guard": 0.902,
+   "limit: speed_cv": 0.188,
+   "limit: gap_cv": 0.117,
+   "limit: speed": 0.088,
+   "limit: same_net": 0.0,
+   "guard, kind never seen": 0.006
+  },
+  {
+   "mark": "human shape, constant speed",
+   "n": 512,
+   "simple rule": 0.846,
+   "guard": 0.918,
+   "limit: speed_cv": 0.842,
+   "limit: gap_cv": 0.07,
+   "limit: speed": 0.018,
+   "limit: same_net": 0.0,
+   "guard, kind never seen": 0.277
+  },
+  {
+   "mark": "replay, many networks",
+   "n": 512,
+   "simple rule": 0.0,
+   "guard": 0.09,
+   "limit: speed_cv": 0.0,
+   "limit: gap_cv": 0.0,
+   "limit: speed": 0.0,
+   "limit: same_net": 0.0,
+   "guard, kind never seen": 0.008
+  },
+  {
+   "mark": "script on one network",
+   "n": 512,
+   "simple rule": 0.99,
+   "guard": 0.975,
+   "limit: speed_cv": 0.0,
+   "limit: gap_cv": 0.0,
+   "limit: speed": 0.0,
+   "limit: same_net": 0.99,
+   "guard, kind never seen": 0.004
+  },
+  {
+   "mark": "copies hand movement (never trained on)",
+   "n": 800,
+   "simple rule": 0.019,
+   "guard": 0.068,
+   "limit: speed_cv": 0.0,
+   "limit: gap_cv": 0.0,
+   "limit: speed": 0.019,
+   "limit: same_net": 0.0,
+   "guard, kind never seen": null
+  }
+ ],
+ "guard_cut": 0.8570383533656495,
+ "guard_limits": {
+  "speed_cv": 0.4305,
+  "gap_cv": 0.02226,
+  "speed": 704.4,
+  "same_net": 18.0
+ },
+ "guard_used": "four plain limits",
+ "guard_by_rate": [
+  {
+   "points a second": 30,
+   "people": 2000,
+   "four plain limits": 0.018,
+   "same, slow or shaky hands": 0.014,
+   "trained model": 0.004,
+   "trained model, slow or shaky hands": 0.034
+  },
+  {
+   "points a second": 60,
+   "people": 2000,
+   "four plain limits": 0.005,
+   "same, slow or shaky hands": 0.022,
+   "trained model": 0.004,
+   "trained model, slow or shaky hands": 0.039
+  },
+  {
+   "points a second": 90,
+   "people": 2000,
+   "four plain limits": 0.002,
+   "same, slow or shaky hands": 0.0,
+   "trained model": 0.0,
+   "trained model, slow or shaky hands": 0.0
+  },
+  {
+   "points a second": 120,
+   "people": 2000,
+   "four plain limits": 0.003,
+   "same, slow or shaky hands": 0.013,
+   "trained model": 0.0,
+   "trained model, slow or shaky hands": 0.006
+  },
+  {
+   "points a second": 144,
+   "people": 2000,
+   "four plain limits": 0.003,
+   "same, slow or shaky hands": 0.025,
+   "trained model": 0.003,
+   "trained model, slow or shaky hands": 0.031
+  },
+  {
+   "points a second": 180,
+   "people": 2000,
+   "four plain limits": 0.004,
+   "same, slow or shaky hands": 0.019,
+   "trained model": 0.001,
+   "trained model, slow or shaky hands": 0.012
+  },
+  {
+   "points a second": 240,
+   "people": 2000,
+   "four plain limits": 0.002,
+   "same, slow or shaky hands": 0.006,
+   "trained model": 0.001,
+   "trained model, slow or shaky hands": 0.013
+  },
+  {
+   "points a second": 360,
+   "people": 2000,
+   "four plain limits": 0.002,
+   "same, slow or shaky hands": 0.006,
+   "trained model": 0.002,
+   "trained model, slow or shaky hands": 0.022
+  },
+  {
+   "points a second": 500,
+   "people": 2000,
+   "four plain limits": 0.004,
+   "same, slow or shaky hands": 0.018,
+   "trained model": 0.003,
+   "trained model, slow or shaky hands": 0.035
+  },
+  {
+   "points a second": 1000,
+   "people": 2000,
+   "four plain limits": 0.001,
+   "same, slow or shaky hands": 0.006,
+   "trained model": 0.002,
+   "trained model, slow or shaky hands": 0.019
+  }
+ ],
+ "guard_slow_all_rates": {
+  "people": 1628,
+  "four plain limits": 0.0129,
+  "trained model": 0.0215
+ },
+ "money_rm_per_1000": {
+  "Bill lines paid": [
+   253,
+   482,
+   809
+  ],
+  "Monthly plans": [
+   56,
+   139,
+   270
+  ],
+  "Monthly plans, after RM 1 each time": [
+   53,
+   132,
+   257
+  ],
+  "Writers who come back and pay": [
+   16,
+   63,
+   153
+  ],
+  "Friends who open a passed cone and pay": [
+   0,
+   28,
+   94
+  ],
+  "Sponsor, per real hand-drawn mark": [
+   13,
+   27,
+   53
+  ],
+  "Messages, a cost (low = most expensive)": [
+   -25,
+   -14,
+   -8
+  ],
+  "For animals, after fees": [
+   474,
+   738,
+   1091
+  ],
+  "Total after fees": [
+   488,
+   754,
+   1109
+  ],
+  "Total if drawing raised payers from 1.6% to 2.4%": [
+   634,
+   996,
+   1476
+  ]
+ },
+ "money_assumptions": {
+  "share of visitors who pay a line": [
+   0.006,
+   0.016,
+   0.03
+  ],
+  "RM per line gift": [
+   15,
+   28,
+   45
+  ],
+  "share on a monthly plan": [
+   0.002,
+   0.006,
+   0.015
+  ],
+  "RM per plan": [
+   10,
+   20,
+   30
+  ],
+  "share of visitors who draw a mark": [
+   0.08,
+   0.18,
+   0.35
+  ],
+  "share of them who pass the cone on": [
+   0.05,
+   0.15,
+   0.35
+  ],
+  "friends who open each one": [
+   0.5,
+   1.2,
+   3
+  ],
+  "share of those who pay": [
+   0.01,
+   0.025,
+   0.06
+  ],
+  "RM per friend's gift": [
+   10,
+   20,
+   35
+  ],
+  "marks per person who draws": [
+   1,
+   1.3,
+   2.5
+  ],
+  "sponsor's RM per mark": [
+   0.05,
+   0.12,
+   0.3
+  ],
+  "share of people who drew that come back by day 10": [
+   0.1,
+   0.3,
+   0.5
+  ],
+  "share of those who pay when they come back": [
+   0.02,
+   0.05,
+   0.1
+  ],
+  "RM per gift on coming back": [
+   10,
+   20,
+   35
+  ],
+  "share of people who drew that are signed in to PetFinder.my": [
+   0.3,
+   0.6,
+   0.9
+  ],
+  "share of people who drew that ask for news": [
+   0.2,
+   0.5,
+   0.8
+  ],
+  "messages to each person who asks": [
+   2,
+   2,
+   3
+  ],
+  "RM per WhatsApp message": [
+   0.04,
+   0.0564,
+   0.1
+  ],
+  "RM taken by the bank for each monthly debit": 1.0,
+  "share taken from line and friend gifts": 0.01
+ },
+ "money_plain": {
+  "rows": [
+   [
+    "Part of a bill line",
+    "1,000 users x 1.6% pay x RM 28",
+    448
+   ],
+   [
+    "Monthly plans",
+    "1,000 users x 0.6% have a monthly plan x RM 20",
+    120
+   ],
+   [
+    "Writers who come back when the cone comes off",
+    "1,000 users x 18% write on a cone x 30% come back by day 10 x 5% pay x RM 20",
+    54
+   ],
+   [
+    "Friends who open a passed cone",
+    "1,000 users x 18% write on a cone x 15% pass it on x 1.2 friends open it x 2.5% pay x RM 20",
+    16
+   ],
+   [
+    "Sponsor, per real mark",
+    "1,000 users x 18% write on a cone x 1.3 marks each x 60% are signed in to PetFinder.my x RM 0.12 a mark",
+    17
+   ],
+   [
+    "Messages",
+    "1,000 users x 18% write on a cone x 50% ask for news x 2 messages (day 4 and day 10) x RM 0.0564 a WhatsApp message",
+    -10
+   ],
+   [
+    "Bank fees",
+    "1% of RM 518 in gifts, and RM 1 for each of 6 plans",
+    -11
+   ]
+  ],
+  "total": 634,
+  "range": [
+   488,
+   1109
+  ],
+  "all_low": 36,
+  "from_the_cone": 77,
+  "all_low_rows": [
+   [
+    "Part of a bill line",
+    "1,000 users x 0.6% pay x RM 15",
+    90
+   ],
+   [
+    "Monthly plans",
+    "1,000 users x 0.2% have a monthly plan x RM 10",
+    20
+   ],
+   [
+    "Writers who come back when the cone comes off",
+    "1,000 users x 35% write on a cone x 10% come back by day 10 x 2% pay x RM 10",
+    7
+   ],
+   [
+    "Friends who open a passed cone",
+    "1,000 users x 35% write on a cone x 5% pass it on x 0.5 friends open it x 1% pay x RM 10",
+    1
+   ],
+   [
+    "Sponsor, per real mark",
+    "1,000 users x 35% write on a cone x 1 marks each x 30% are signed in to PetFinder.my x RM 0.05 a mark",
+    5
+   ],
+   [
+    "Messages",
+    "1,000 users x 35% write on a cone x 80% ask for news x 3 messages x RM 0.1 a WhatsApp message",
+    -84
+   ],
+   [
+    "Bank fees",
+    "1% of RM 98 in gifts, and RM 1 for each of 2 plans",
+    -3
+   ]
+  ],
+  "all_low_share_who_write": 0.35,
+  "all_low_if_the_fewest_write": 91,
+  "from_the_cone_all_low": -71,
+  "messages_cost_more_than_the_sponsor_pays": 0.138
+ },
+ "hosting": {
+  "facts": {
+   "free_requests_a_day_worker": 100000,
+   "free_requests_a_day_durable_objects": 100000,
+   "paid_plan_from_USD_a_month": 5,
+   "source": "Cloudflare's public documentation, December 2026"
+  },
+  "guesses": {
+   "share_who_open_a_shared_cone": 0.3,
+   "minutes_it_stays_open": 4,
+   "share_of_the_month_on_the_busiest_day": 0.2,
+   "visits_per_user_a_month": 1
+  },
+  "quiet_cones": {
+   "times_one_open_cone_asks": 45,
+   "worker_requests_per_1000_users_a_month": 14500,
+   "durable_object_requests_per_1000_users_a_month": 13500,
+   "worker_requests_on_the_busiest_day_per_1000_users": 2900,
+   "monthly_users_inside_the_free_limit": 34482,
+   "rounded_down": 30000
+  },
+  "busy_cones": {
+   "times_one_open_cone_asks": 61,
+   "worker_requests_per_1000_users_a_month": 19300,
+   "durable_object_requests_per_1000_users_a_month": 18300,
+   "worker_requests_on_the_busiest_day_per_1000_users": 3860,
+   "monthly_users_inside_the_free_limit": 25906,
+   "rounded_down": 25000
+  },
+  "by_visits_per_user_a_month": {
+   "1": {
+    "times_one_open_cone_asks": 45,
+    "worker_requests_per_1000_users_a_month": 14500,
+    "durable_object_requests_per_1000_users_a_month": 13500,
+    "worker_requests_on_the_busiest_day_per_1000_users": 2900,
+    "monthly_users_inside_the_free_limit": 34482,
+    "rounded_down": 30000
+   },
+   "2": {
+    "times_one_open_cone_asks": 45,
+    "worker_requests_per_1000_users_a_month": 29000,
+    "durable_object_requests_per_1000_users_a_month": 27000,
+    "worker_requests_on_the_busiest_day_per_1000_users": 5800,
+    "monthly_users_inside_the_free_limit": 17241,
+    "rounded_down": 17000
+   },
+   "4": {
+    "times_one_open_cone_asks": 45,
+    "worker_requests_per_1000_users_a_month": 58000,
+    "durable_object_requests_per_1000_users_a_month": 54000,
+    "worker_requests_on_the_busiest_day_per_1000_users": 11600,
+    "monthly_users_inside_the_free_limit": 8620,
+    "rounded_down": 8500
+   }
+  },
+  "each_has_8_shared_cones": {
+   "times_one_open_cone_asks": 52,
+   "worker_requests_per_1000_users_a_month": 16600,
+   "durable_object_requests_per_1000_users_a_month": 15600,
+   "worker_requests_on_the_busiest_day_per_1000_users": 3320,
+   "monthly_users_inside_the_free_limit": 30120,
+   "rounded_down": 30000
+  },
+  "free_up_to_about_monthly_users": 30000
+ },
+ "models_kb": 206,
+ "runtime_s": 1018
+}

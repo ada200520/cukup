@@ -1,0 +1,21 @@
+import { launch } from './browser.mjs';
+import { serve } from './serve.mjs';
+import { draw } from './draw.mjs';
+const out = process.argv[2], srv = await serve(), br = await launch();
+await Promise.all([['d', 1280, 860], ['m', 390, 844], ['s', 360, 640]].map(async ([k, width, height]) => {
+  const c = await br.newContext({ viewport: { width, height }, deviceScaleFactor: 1 }), p = await c.newPage(); let n = 0;
+  p.on('console', (m) => m.type() === 'error' && console.log(k, 'console:', m.text())); p.on('pageerror', (e) => console.log(k, 'error:', e.stack));
+  const shot = async (name, full) => { await p.screenshot({ path: `${out}/${k}-${String(++n).padStart(2, '0')}-${name}.png`, fullPage: !!full }); const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (over > 0) console.log(k, name, 'sideways', over); };
+  await p.goto(srv.url); await p.waitForSelector('.cone', { timeout: 6000 }); await p.evaluate(() => document.fonts.ready);
+  await p.evaluate(async (o) => { const s = await import('/js/store.js'); if (o) { s.state().pool.cash = o[0]; s.state().pool.inflow = o[1]; } }, null);
+  await shot('home'); await shot('home-full', true);
+  await draw(p); await shot('drawn'); await p.waitForSelector('#strip'); await p.waitForTimeout(600); await shot('strip');
+  await p.click('#strip .btn'); await p.waitForTimeout(700); await shot('inking'); await p.waitForTimeout(2600); await shot('paid'); await shot('paid-full', true);
+  await p.click('[data-act="pass"]'); const url = await p.inputValue('#link'); console.log(k, 'link', url.length); await shot('pass');
+  const c2 = await br.newContext({ viewport: { width, height } }), q = await c2.newPage(); q.on('pageerror', (e) => console.log(k, 'friend error:', e.stack)); await q.goto(url); await q.waitForTimeout(2600); await q.screenshot({ path: `${out}/${k}-20-friend.png` }); await c2.close();
+  await p.click('[data-act="close"]'); await p.goto(`${srv.url}/#/bill/kopi`); await p.waitForTimeout(300);
+  for (let i = 0; i < 4 && await p.locator('[data-act="jump"]').count(); i++) { await p.locator('[data-act="jump"]').click(); await p.waitForTimeout(700); await shot(`day${i}`); await p.waitForTimeout(1600); } await shot('off', true);
+  await p.goto(`${srv.url}/#/care/bolt`); await p.waitForTimeout(200); await shot('care'); await p.click('summary'); await p.click('[data-what="died"]'); await p.waitForTimeout(300); await shot('died', true);
+  await c.close();
+}));
+await br.close(); srv.close(); console.log('done');

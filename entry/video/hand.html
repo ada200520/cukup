@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Write on Kopi's cone</title><link rel="stylesheet" href="/css/style.css">
+<!-- One real person writes here once. The film plays back exactly this hand. Nothing leaves this computer. -->
+<style>body { background: var(--yellow); min-height: 100vh; margin: 0; display: grid; place-content: center; justify-items: center; text-align: center; padding: 1rem; } #cone { width: min(92vw, 80vh, 40rem); touch-action: none; }</style>
+<h1 id="t">Write your name on Kopi's cone, and draw something small</h1><div id="cone"></div><p id="n">It saves by itself when you stop.</p>
+<script type="module">
+  import { mountCone } from '/js/coneview.js'; import { SEED_BILLS } from '/js/data.js'; await document.fonts.ready;
+  const cone = mountCone(document.querySelector('#cone'), { pet: SEED_BILLS.find((b) => b.id === 'kopi').pet, marks: [], sponsor: '', write: true, hint: 'write here', label: 'Kopi wearing a cone', onStart() {},
+    async onDone() { const strokes = cone.raw(); await fetch('/save', { method: 'POST', body: JSON.stringify({ strokes }) }); document.querySelector('#t').textContent = 'Saved. Thank you.'; document.querySelector('#n').textContent = 'Reload the page to try again. The last one counts.'; } });
+</script></html>

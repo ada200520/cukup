@@ -1,0 +1,7 @@
+// Records one real person writing on the cone, for the film. Run: node entry/video/hand.mjs, open the address, write, done.
+import http from 'node:http'; import { readFile, writeFile } from 'node:fs/promises'; import { extname, join, normalize, dirname } from 'node:path'; import { fileURLToPath } from 'node:url';
+const here = dirname(fileURLToPath(import.meta.url)), app = join(here, '../../app'), type = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2' };
+http.createServer(async (q, a) => {
+  if (q.method === 'POST' && q.url === '/save') { let b = ''; for await (const c of q) { b += c; if (b.length > 2e6) return a.writeHead(413).end(); } const { strokes } = JSON.parse(b); if (!Array.isArray(strokes) || !strokes.flat().every((p) => p.length === 3 && p.every(Number.isFinite))) return a.writeHead(400).end(); const t0 = strokes[0][0][2]; await writeFile(join(here, 'hand.json'), JSON.stringify(strokes.map((s) => s.map(([x, y, t]) => [+x.toFixed(1), +y.toFixed(1), Math.round(t - t0)])))); console.log('saved', strokes.length, 'strokes'); return a.writeHead(204).end(); }
+  const p = normalize(decodeURIComponent(new URL(q.url, 'http://x').pathname)), f = p === '/' ? join(here, 'hand.html') : join(app, p); try { const d = await readFile(f); a.writeHead(200, { 'content-type': type[extname(f)] || 'application/octet-stream' }).end(d); } catch { a.writeHead(404).end(); }
+}).listen(8793, '127.0.0.1', () => console.log('http://127.0.0.1:8793'));
