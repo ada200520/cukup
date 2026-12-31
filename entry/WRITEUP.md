@@ -65,7 +65,7 @@ So the pool saves the bills, and the forecast makes the yes come sooner. The pri
 ## Where it breaks
 
 - **The promise makes people give less.** If it cuts later gifts by 15%, Cukup saves fewer bills than waiting for the deadline (15.1 against 16.2 in 100). Cones would have to raise giving by about 3% to win that back.
-- **If giving falls 40%,** 21 bills in 100 get a yes in two days, and 5 pools in 100 pay late.
+- **If giving falls 40%,** 21 bills in 100 get a yes in two days, and 3 to 5 pools in 100 pay late.
 - **With 1,200 bills instead of 80,** holding every ringgit saves 2 more bills in 100 than Cukup.
 - **No clinic has said yes to this yet.** That is the first question.
 
@@ -106,7 +106,7 @@ For every 1,000 monthly users, our middle guesses:
 
 About RM627 goes to clinics, against invoices, and RM7 to PetFinder.my, plus tips. Rescuers and shelters get no cash.
 
-Only the 1.6% has a source (M+R Benchmarks 2026, mostly US charities). When we vary every guess, 8 of 10 results lie between RM488 and RM1,109. With every guess at its worst, RM36 is left. Staff time, tips and the payment provider's fee are not counted.
+Only the 1.6% has a source (M+R Benchmarks 2026, mostly US charities). When we vary every guess, 8 of 10 results lie between about RM490 and RM1,100. With every guess at its worst, RM36 is left. Staff time, tips and the payment provider's fee are not counted.
 
 Why a cone, when it brings only RM77 of this? In our tests, money given to the pool saves more bills than the same money on one line. But people give to a face. So the cone comes first, and the pool's RM10 a month second.
 
