@@ -2,7 +2,7 @@
 
 **A shared pool promises small vet bills, so treatment starts first and strangers pay after.**
 
-[LINKS: live demo, notebook, code]
+[Live demo](https://cukup.focus-lab-academy.workers.dev) · [Code](https://github.com/ada200520/cukup) · [Notebook](https://www.kaggle.com/code/adarshpratap20/cukup-the-models-behind-the-vet-bill) · [Video](https://youtu.be/JKnOGsOK_U0)
 
 ## The problem
 
